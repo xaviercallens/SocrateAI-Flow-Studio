@@ -4,16 +4,21 @@ Synthesized from Google Flow documentation, ISC-licensed `GTAI-1/flow-mcp` (`tec
 
 ---
 
-## 1. The 6-Part Photorealistic Prompt Formula
+## 1. Official 5-Block Veo 3.1 / Omni Realism Formula (Google Cloud Dec 2026)
 
-Avoid keyword soup (`"hyperrealistic, 8k, unreal engine, octane render"` — these trigger a glossy CGI look). Write natural film-director prose (80–150 words, 4–6 sentences):
+**Golden Rule**: **Ban generic buzzwords** (`photorealistic`, `hyper-realistic`, `8K`, `4K`, `masterpiece`, `unreal engine`, `octane render`) — they trigger airbrushed, artificial plastic skin and glossy CGI sheen. Instead, describe **concrete physical imperfections** (`visible pores, fine facial hair, uneven skin texture, natural asymmetry, directional side light, subtle organic film grain`) and **observable physical gestures** (`shuffling with hunched shoulders` instead of abstract `walking sadly`).
 
-1. **Shot Framing & Optical Lens**: Concrete framing and focal length (`Medium close-up on a 50mm anamorphic lens, f/2.0 shallow depth of field`).
-2. **Subject & Locked Identity/Wardrobe**: Specific appearance, expression, and verbatim plain wardrobe token (`the charcoal wool overcoat, no print or logo`) or Flow Character reference (`asset:<name>`).
-3. **Concrete Physical Action & Second-by-Second Timing**: One clear, physically renderable action suited to clip length (`4s–10s`). Do not pack 3+ plot beats into one shot.
-4. **Physical Environment & Background Life**: Left-to-right spatial layout, materials, weather, and subtle grounded background motion (wind in leaves, distant steam, drifting dust).
-5. **Motivated Lighting & Material Physics**: Real light sources, direction, color temperature contrast, and how light interacts with surfaces (`subsurface scattering on skin`, `specular reflections on wet basalt`, `volumetric shafts through dusty glass`).
-6. **Camera Move (Separate Sentence!) + Native Audio**: Always write **one** camera movement as its own standalone sentence, followed by explicit sound design (`Audio:`, `SFX:`, `Ambience:`).
+Structure every prompt cleanly in Google's official **5 blocks** (`Cinematography + Subject + Action + Context + Style & Ambiance`) plus **separate audio sentences** (`SFX:` and `Ambient noise:`):
+
+1. **Cinematography**: Concrete framing (`static eye-level close-up` or `medium shot` for most credible human faces), lens (`35mm`/`50mm`/`85mm`), and **ONE simple camera move** (`static eye-level`, `slow dolly in`, `orbit`, or `handheld follow` — never stack pan + zoom + dolly).
+2. **Subject**: Locked identity/wardrobe (2–3 immutable cues or split face/outfit `Ingredients`) + concrete skin/material defects (`visible pores, fine facial hair, uneven skin texture, natural asymmetry`, `creased worn leather`).
+3. **Action**: One observable physical gesture in the present tense suited to clip length (`8 s @ 24 fps` fixed on Veo 3.1 whenever using Ingredients, Extend, or 1080p/4K; keep synced dialogue to `3–4 s` in close-up/medium shot).
+4. **Context**: Physical left-to-right environment layout, weather, and grounded background motion.
+5. **Style & Ambiance**: Verbatim directional lighting locked on the same side of frame (omit static lighting in I2V unless light moves) + `no distortion, no morphing, keep identity` (Ingredients) + `no dialogue` (if mixing audio in post).
+6. **Separated Audio Sentences**: Always write `SFX: ...` and `Ambient noise: ...` as standalone sentences even when replacing audio in post — Veo generates native audio by default and diegetic sound cues lock physical motion timing.
+
+> **Negation-Free Negative Prompts (Google Cloud Docs Dec 2026)**: In dedicated negative-prompt fields, list excluded elements directly without negation words (`wall, frame, airbrushed skin, smooth plastic skin, glossy CGI, watermark, subtitle text` — NEVER `no walls` or `don't show walls`).
+> Official refs: [Google Cloud Docs (Dec 2026)](https://docs.cloud.google.com/gemini/platform/models/video/video-gen-prompt-guide) · [Google Cloud Blog Veo 3.1 Guide](https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1) · [Google DeepMind Veo 3 Guide](https://deepmind.google/models/veo/prompt-guide/).
 
 ### Example Prompt (Photorealistic Dialogue Scene)
 > Medium close-up shot on an 85mm lens, shallow depth of field with soft natural bokeh. A tired marine engineer wearing a plain dark navy canvas jacket wipes rain from his brow beside the glass railing of a wet research vessel deck at blue hour. In the first second he exhales visibly into the cold air, then looks off-frame to the right and says in a steady, low voice: "The sensor array is holding." Behind him, from left to right, are a weathered orange lifeboat davit, a glowing tungsten cabin porthole, and misty dark swells under overcast slate clouds. Cold cyan twilight illuminates one side of his face while warm tungsten spill from the porthole rims his jacket shoulder and catches raindrops on his skin. Natural 35mm film grain and authentic motion blur. The camera holds a subtle handheld documentary drift with minimal reframing. Audio: steady ocean wind, rain pattering on canvas and steel deck plates, low distant diesel hull rumble. No dialogue overlap, no music.

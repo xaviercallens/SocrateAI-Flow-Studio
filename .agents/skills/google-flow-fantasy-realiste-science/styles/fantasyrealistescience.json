@@ -1,0 +1,97 @@
+{
+  "id": "fantasyrealistescience",
+  "name": "Fantasy Réaliste Science",
+  "version": "1.1.0",
+  "tagline": "Live-action 35mm high fantasy grounded in physical optical flaws, frustrated 24-node crystal lattices, musical harmonics, and 1980s family-adventure cinema.",
+  "visual_dna": {
+    "core_style": "Live-action 35mm cinema footage with subtle organic film grain, real lens depth of field, weathered stone, woven wool, micro-scratches on aged bronze, and directional side light",
+    "skin_realism_cue": "visible pores, fine facial hair, uneven skin texture, natural asymmetry, directional side light",
+    "creature_realism_cue": "individual feather barbs, wind-ruffled fur strands, matte wet nose, natural dust on claws, organic subsurface light",
+    "banned_buzzwords": [
+      "photorealistic",
+      "hyper-realistic",
+      "hyperrealistic",
+      "ultra-realistic",
+      "8k",
+      "4k",
+      "masterpiece",
+      "unreal engine",
+      "octane render"
+    ],
+    "scales": {
+      "real_rain": {
+        "lens": "50mm prime or 35mm anamorphic",
+        "lighting_lock": "Desaturated cold 6500K slate-grey autumn rain daylight raking from the left window, uneven wet stone sheen, soft natural shadows",
+        "default_sfx": "raindrops tapping glass, pencil graphite scratching cotton paper",
+        "default_ambient": "steady cold autumn rain outdoors, hushed interior room tone",
+        "palette": ["slate-grey", "deep navy", "wet limestone", "warm wood", "graphite"]
+      },
+      "real_attic": {
+        "lens": "50mm prime (close-up/medium) or 35mm",
+        "lighting_lock": "Warm 2700K tungsten practical lamp raking laterally from the right across rough oak beams and floating dust, cool blue rain light on the left dormer window",
+        "default_sfx": "creaking aged floorboards, rustic wooden pencil resting on thick vellum",
+        "default_ambient": "muffled rain drumming on clay roof tiles, quiet attic air",
+        "palette": ["warm amber 2700K", "aged oak brown", "midnight ink", "gold leaf", "cool twilight blue"]
+      },
+      "aldenor": {
+        "lens": "24mm wide aerial / 50mm-85mm close-up",
+        "lighting_lock": "Low golden alpine sunlight raking laterally from the right across wet white granite, translucent cobalt crystal, moss, and patinated bronze under clear azure sky",
+        "default_sfx": "hooves gripping mossy stone, heavy wool cloak snapping in brisk wind",
+        "default_ambient": "distant roaring glacial waterfalls, crisp high-altitude alpine breeze",
+        "palette": ["white granite", "cobalt rock salt", "emerald wool", "burnished bronze-gold", "sapphire blue"]
+      },
+      "lissage": {
+        "lens": "35mm static eye-level or slow lateral track",
+        "lighting_lock": "Flat shadowless matte-white erasure light advancing calmly from right to left, flattening bark curves and shadows into spotless blank emptiness",
+        "default_sfx": "soft brushing whisper across air as flame and leaf fade cleanly away",
+        "default_ambient": "dwindling breeze fading smoothly into muted open air",
+        "palette": ["matte alabaster white", "flat pale mist", "erased zero-shadow void"]
+      },
+      "neon_science": {
+        "lens": "35mm anamorphic",
+        "lighting_lock": "Reflets néon cyan à gauche et magenta ambré à droite sur les facettes cristallines et le sol mouillé, source lumineuse principale verrouillée à gauche",
+        "default_sfx": "wet footsteps on slick pavement, faint crystalline glass resonance",
+        "default_ambient": "soft night rain hiss, low distant city electrical hum",
+        "palette": ["cyan neon", "warm amber-magenta", "obsidian black", "sapphire crystal"]
+      }
+    }
+  },
+  "veo_3_1_rules": {
+    "five_block_structure": "Cinematography + Subject (concrete physical defects) + Action (observable physical gesture) + Context + Style & Ambiance, followed by separate SFX: and Ambient noise: sentences.",
+    "continuity_clip_duration_s": 8,
+    "continuity_fps": 24,
+    "synced_dialogue_window_s": [3, 4],
+    "preferred_camera_moves": ["static eye-level", "slow dolly in", "orbit", "handheld follow"],
+    "negative_prompt": "airbrushed skin, smooth plastic skin, glossy CGI, 3d render, cartoon shading, watermark, subtitle text, film border, frame, morphing geometry, distorted hands, extra fingers"
+  },
+  "narrative_pillars": [
+    "Double Échelle : deux mondes reliés comme un musicien et sa partition ou deux cordes d'un même instrument",
+    "Réseau de 24 & Parfait Frustré : un cristal 100 % parfait casse net ; un infime grain de sable doré le verrouille et donne la vie",
+    "Harmonies musicales (octave 2:1, quinte 3:2) contre le silence blanc plat du Grand Lissage",
+    "Le Grand Lissage efface et aplatit calmement sans violence ni gravats",
+    "Narration limpide et chaleureuse compréhensible dès 10 ans façon grande aventure familiale années 80"
+  ],
+  "audio_dna": {
+    "transition_sfx_policy": "ZERO discordant synthetic transition chimes or raw sine waves; use smooth qsin musical crossfades and pure respectful silence on emotional sacrifice beats.",
+    "loudness_target": {
+      "integrated_lufs": -14.0,
+      "true_peak_dbtp": -1.0,
+      "lra_lu": 11.0
+    },
+    "lyria4_prompts": {
+      "wonder_discovery": "Purely instrumental 2-minute nostalgic warm 1980s fantasy cinema discovery theme in G major at 94 BPM. Glowing vintage analog synthesizer pads, sparkling crystalline harp and soft piano arpeggios, warm acoustic undertones, childlike wonder and magic, zero vocals, zero harsh chimes.",
+      "adventure_80s": "Purely instrumental 2-minute uplifting 1980s European fantasy-adventure synth-pop film theme in D major at 122 BPM. Bright shimmering analog synthesizer arpeggios, catchy soaring melodic synth hook with nostalgic Nordic synth-pop energy, driving 1980s electronic drum pulse and punchy synth bass, heroic French horns and sweeping strings, zero vocals, zero lyrics.",
+      "poignant_film": "Purely instrumental 2-minute deeply moving emotional cinema film score in D minor at 68 BPM. Expressive soulful solo cello melody over delicate warm acoustic piano chords and soft swelling chamber strings, conveying sacrifice, love, and quiet hope, zero vocals, zero percussion.",
+      "finale_triumph_80s": "Purely instrumental 2-minute euphoric soaring 1980s European synth-pop fantasy-adventure finale anthem in E major at 126 BPM. Sparkling vintage analog synth lead melody, energetic 80s synth-pop arpeggios and crisp drums joined by triumphant French horns and radiant orchestral strings, joyful freedom and flight, zero vocals."
+    }
+  },
+  "prompt_guards": {
+    "ingredients_suffix": "no distortion, no morphing, keep identity",
+    "audio_suffix": "no dialogue"
+  },
+  "flow_model_tiers": {
+    "draft": "Veo 3.1 - Lite (5 cr / 8s @ 24fps) or Omni 1.2 Flash 360p",
+    "adjust": "Omni 1.2 Flash (720p) or Fast",
+    "final": "Veo 3.1 Quality (8s @ 24fps, approved hero shots only)"
+  }
+}

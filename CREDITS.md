@@ -14,6 +14,13 @@
 - [`HassenChaaben/flow-film-director`](https://github.com/HassenChaaben/flow-film-director) — 0-credit gated phases, contrastive character identity locks, `bridge_from_prev` continuity.
 - [`Rylaispirit/cinematic-video-prompt-skill`](https://github.com/Rylaispirit/cinematic-video-prompt-skill) — ASC single-camera-vector optics & movement grammar.
 - [`BRPLia/google-flow-skill-v1`](https://github.com/BRPLia/google-flow-skill-v1) — Google Flow scene composition patterns.
+- [`cnemri/awesome-gemini-omni`](https://github.com/cnemri/awesome-gemini-omni) — Curated guides and practical case studies for Gemini Omni and Google Flow.
+- [`geekjourneyx/awesome-ai-video-prompts`](https://github.com/geekjourneyx/awesome-ai-video-prompts) — Prompt templates, camera vocabulary, and audio-video synchronization patterns.
+
+## Official Google Documentation (Dec 2026)
+- [Video generation prompt guide (Google Cloud Docs, Dec 2026)](https://docs.cloud.google.com/gemini/platform/models/video/video-gen-prompt-guide) — Separated `SFX:`/`Ambient noise:` sentences, negation-free negative prompts, and physical-defect realism.
+- [Ultimate prompting guide for Veo 3.1 (Google Cloud Blog)](https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1) — Official 5-block structure, Ingredients to Video, and First & Last Frame.
+- [How to create effective prompts with Veo 3 (Google DeepMind)](https://deepmind.google/models/veo/prompt-guide/) — Character performance and `3–4 s` close-up dialogue alignment.
 
 ## Optional Audio-Driven Lip-Sync & Head-Motion Engines
 - [`bytedance/LatentSync`](https://github.com/bytedance/LatentSync) (`LatentSync-1.5`, 8 GB VRAM recommended on 15 GB GPUs)

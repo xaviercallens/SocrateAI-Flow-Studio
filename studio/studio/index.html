@@ -337,7 +337,9 @@ audio{width:100%;margin-top:8px;filter:invert(1) hue-rotate(180deg)}
           <label class="f">Clip to change</label>
           <div class="rowbtns" style="margin-top:0"><button class="btn small ghost" id="e_load">Load clips from Flow</button></div>
           <select id="e_asset" style="margin-top:10px"></select>
-          <label class="f">What to change</label><textarea id="e_change" style="min-height:100px" placeholder="Change the time of day to a golden hour sunset with long shadows"></textarea>
+          <label class="f">What to change</label>
+          <div class="rowbtns" style="margin-top:0;margin-bottom:8px"><button type="button" class="btn small ghost" id="e_tpl_cpd">Template: Change → Preserve → Do not change</button></div>
+          <textarea id="e_change" style="min-height:110px" placeholder="Change: add soft cyan neon rim light on the jacket&#10;Preserve: face, pose, camera move, wet street reflections&#10;Do not change: background buildings, framing, expression"></textarea>
           <div class="rowbtns"><button class="btn" id="e_go">Restyle clip</button></div>
           <p class="empty" id="e_info" style="margin-top:12px"></p>
         </div>
@@ -660,7 +662,14 @@ function sceneCards(group) {
     const t = TECH.find((x) => x.id === sc.technique);
     return `<div class="card scene" data-group="${group}" data-i="${i}"><div class="no">${String(i + 1).padStart(2, "0")}</div>
       <label class="f">${video ? tr("What happens in this shot", "Ce qui se passe dans ce plan") : tr("What this frame shows", "Ce que montre cette image")}</label>
-      <textarea data-k="prompt" placeholder="${video ? tr("The wall cracks and collapses into steps, he climbs them", "Un plan large sur une ruelle mouillée au crépuscule, un ingénieur marche vers la caméra. La caméra recule lentement.") : tr("He stands on a path facing a huge stone wall, overcast sky", "Une pièce lumineuse vue en plan large, fenêtre à gauche, table en bois au centre, lumière douce du matin")}">${esc(sc.prompt)}</textarea>
+      <textarea data-k="prompt" placeholder="${video ? tr("Low tracking shot, slow push-in, single 4-8s present-tense action, no dialogue.", "Low tracking shot, slow push-in, une seule action au présent (4–8 s), reflets néon cyan à gauche et magenta à droite, no dialogue.") : tr("He stands on a path facing a huge stone wall, overcast sky", "Une pièce lumineuse vue en plan large, fenêtre à gauche, table en bois au centre, lumière douce du matin")}">${esc(sc.prompt)}</textarea>
+      <div class="rowbtns" style="margin-top:6px;flex-wrap:wrap;gap:6px">
+        <button type="button" class="btn small ghost" data-inject="frs">✨ Fantasy Réaliste Science</button>
+        <button type="button" class="btn small ghost" data-inject="skin">🧬 ${tr("Skin Realism", "Peau Réelle")}</button>
+        <button type="button" class="btn small ghost" data-inject="neon">🌃 ${tr("Neon Light Lock", "Néon Cyan/Magenta")}</button>
+        <button type="button" class="btn small ghost" data-inject="idlock">🔒 Keep Identity</button>
+        ${video ? `<button type="button" class="btn small ghost" data-inject="nodlg">🔇 No Dialogue</button>` : ""}
+      </div>
       <label class="f">${tr("Film technique", "Technique caméra")}</label>
       <select data-k="technique"><option value="">${tr("None", "Aucune")}</option>${Object.entries(cats).map(([c, l]) => `<optgroup label="${l}">${TECH.filter((x) => x.category === c).map((x) => `<option value="${x.id}" ${x.id === sc.technique ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</optgroup>`).join("")}</select>
       ${t ? `<div class="phrase">${t.needs ? `<b>${tr("Needs", "Requis")} : ${esc(t.needs)}.</b> ` : ""}${tr("Adds", "Ajoute")} : “${esc(t.phrase)}”</div>` : ""}
@@ -697,6 +706,28 @@ document.addEventListener("click", (e) => {
   if (act.dataset.act === "up" && i > 0) [L[i - 1], L[i]] = [L[i], L[i - 1]];
   if (act.dataset.act === "down" && i < L.length - 1) [L[i + 1], L[i]] = [L[i], L[i + 1]];
   L[0].chain = false; L[0].match = false; save(); renderAll();
+});
+document.addEventListener("click", (e) => {
+  const inj = e.target.closest("[data-inject]"); if (!inj) return;
+  const card = inj.closest(".scene"); if (!card) return;
+  const sc = S[card.dataset.group].scenes[+card.dataset.i];
+  const SNIPS = {
+    frs: "Live-action 35mm cinema fantasyrealistescience style, tactile 24-facet crystal & weathered stone and wool textures, directional side light, subtle organic film grain",
+    skin: "visible pores, fine facial hair, uneven skin texture, natural asymmetry, directional side light",
+    neon: "reflets néon cyan à gauche et magenta à droite sur le sol mouillé, source lumineuse principale à gauche",
+    idlock: "no distortion, no morphing, keep identity",
+    nodlg: "no dialogue",
+  };
+  const addTxt = SNIPS[inj.dataset.inject];
+  if (addTxt && !sc.prompt.toLowerCase().includes(addTxt.toLowerCase())) {
+    sc.prompt = sc.prompt.trim() ? `${sc.prompt.trim().replace(/[.,;\s]+$/, "")}, ${addTxt}.` : `${addTxt}.`;
+    save(); renderAll();
+  }
+});
+$("#e_tpl_cpd")?.addEventListener("click", () => {
+  $("#e_change").value = FR
+    ? "Change : [un seul détail à corriger, ex. intensifier les reflets néon cyan à gauche]\nPreserve : [visage, tenue, pose, mouvement de caméra]\nDo not change : [cadrage, décor, palette secondaire]\nno distortion, no morphing, keep identity"
+    : "Change: [one detail only, e.g. add subtle cyan neon rim light on the left]\nPreserve: [face, outfit, pose, camera move]\nDo not change: [framing, background geometry, secondary palette]\nno distortion, no morphing, keep identity";
 });
 document.addEventListener("click", (e) => {
   const add = e.target.closest("[data-add]"); if (!add) return;
