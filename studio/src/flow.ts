@@ -44,6 +44,8 @@ export async function getFlowState(detailed = false): Promise<FlowState> {
 async function dismissOverlays(page: Page): Promise<void> {
   await leaveSideMenu(page);
   await closeWhatsNew(page);
+  const staleRights = page.getByRole("dialog").filter({ hasText: /Rights to use/i }).getByRole("button", { name: "Cancel", exact: true });
+  if (await staleRights.isVisible().catch(() => false)) await staleRights.click({ timeout: 5000 }).catch(() => {});
   await page.keyboard.press("Escape");
   const closePanel = page.getByRole("button", { name: "Close account panel" });
   if (await closePanel.isVisible().catch(() => false)) await closePanel.click({ timeout: 5000 }).catch(() => {});
@@ -655,6 +657,12 @@ async function uploadAsset(page: Page, job: Job, file: string, label: string): P
     await page.getByRole("button", { name: "Upload media", exact: true }).click({ timeout: 8000 });
   }
   await (await chooser).setFiles(staged);
+  // Google Flow (Dec 2026) shows a "Rights to use this image" confirmation dialog after file selection on first upload.
+  const agreeRights = page.getByRole("dialog").filter({ hasText: /Rights to use/i }).getByRole("button", { name: "I agree", exact: true });
+  if (await agreeRights.waitFor({ state: "visible", timeout: 2500 }).then(() => true, () => false)) {
+    await agreeRights.click({ timeout: 5000 });
+    await pause(page, 400);
+  }
   await waitForUpload(page, name, 90_000);
   // The picker can stay open over the composer after an upload.
   if (await page.getByRole("button", { name: "Upload media", exact: true }).isVisible().catch(() => false)) {
