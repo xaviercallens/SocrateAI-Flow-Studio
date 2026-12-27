@@ -3,7 +3,7 @@
 [![CI](https://github.com/xaviercallens/SocrateAI-Flow-Studio/actions/workflows/ci.yml/badge.svg)](https://github.com/xaviercallens/SocrateAI-Flow-Studio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](./pyproject.toml)
-[![Node 20+](https://img.shields.io/badge/Node-20%2B-339933.svg)](./studio/package.json)
+[![Node 22+](https://img.shields.io/badge/Node-22%2B-339933.svg)](./studio/package.json)
 
 An open-source production suite, **3-mode local Web Studio (Pro EN · Pro FR · Kids Mode)**, **MCP server (`24` tools)**, **5 portable Agent Skills**, **8 Python CLI tools**, and **step-by-step tutorials** for producing photorealistic, coherent, lip-synced multi-shot films with **Google Flow** (Google AI Ultra).
 

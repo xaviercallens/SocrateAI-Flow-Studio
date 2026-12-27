@@ -5,7 +5,7 @@ This guide walks through the full **SocrateAI Flow Studio** workflow proven on o
 ---
 
 ## Prerequisites
-- **Node.js 20+** and **Python 3.11+** (`pip install -e ".[dev]"`; add `[drive]` for Google Drive upload)
+- **Node.js 22+** and **Python 3.11+** (`pip install -e ".[dev]"`; add `[drive]` for Google Drive upload)
 - **Google Chrome** and **FFmpeg / FFprobe** (`libass` enabled; note static builds often lack `drawtext`, so always use `.ass` cards)
 - **Google AI Ultra** subscription (monthly `25,000` Flow credits + `50/day` bonus, no rollover — verify live quotes with `max_credits: 0`)
 - Optional GPU (15 GB VRAM, e.g. Tesla T4) for audio-driven **`ByteDance/LatentSync-1.5`** (`8 GB` VRAM, `configs/unet/stage2.yaml`)
