@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "socrateai-flow-studio"
+version = "1.0.0"
+description = "Portable toolkit, Agent Skills, and 3-mode MCP Studio (EN/FR/Kids) for photorealistic Google Flow video production."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+drive = [
+    "google-api-python-client>=2.100",
+    "google-auth>=2.23",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["tools*"]
+
+[project.scripts]
+flow-quota = "tools.flow_quota_estimator:main"
+flow-validate-storyboard = "tools.validate_storyboard:main"
+flow-chunk-subtitles = "tools.chunk_subtitles:main"
+flow-assemble-two-phase = "tools.assemble_two_phase:main"
+flow-assemble-living = "tools.assemble_living_camtrans:main"
+flow-analyze-motion = "tools.analyze_motion:main"
+flow-clip-qa = "tools.clip_qa:main"
+flow-upload-drive = "tools.upload_to_drive:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

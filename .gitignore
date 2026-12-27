@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+dist/
+build/
+
+# Node / Flow Studio
+node_modules/
+studio/node_modules/
+studio/dist/
+
+# Media & generated outputs
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.m4a
+*.mp3
+output/
+flow-studio-out/
+
+# Credentials, local state & secrets (NEVER COMMIT)
+.env
+.env.*
+*token*.json
+*credentials*.json
+quota_ledger.json
+*.key
+.DS_Store

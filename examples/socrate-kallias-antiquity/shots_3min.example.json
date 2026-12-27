@@ -1,0 +1,567 @@
+[
+  {
+    "id": "V2-01",
+    "act": 1,
+    "start_s": 0.0,
+    "end_s": 7.6,
+    "speaker": "VOIX OFF",
+    "language": "fr",
+    "tier": "HERO_MOTION",
+    "lipsync_track": "none_vo",
+    "handles": [
+      "@PapyrusOpen"
+    ],
+    "plate": "assets/props/PapyrusOpen.jpeg",
+    "bridge_from_prev": "opening_frame",
+    "action": "Weathered hands slowly unroll an ancient Greek papyrus scroll in warm morning olive shade.",
+    "camera_move": "Slow gentle dolly in toward the scroll.",
+    "spoken_text_exact": "On raconte qu’un rouleau de papyrus, longtemps pris pour un inventaire de tisserands,"
+  },
+  {
+    "id": "V2-02",
+    "act": 1,
+    "start_s": 7.6,
+    "end_s": 15.4,
+    "speaker": "VOIX OFF",
+    "language": "fr",
+    "tier": "HERO_MOTION",
+    "lipsync_track": "none_vo",
+    "handles": [
+      "@AthenianCourtyard",
+      "@Socrate",
+      "@Kallias"
+    ],
+    "plate": "assets/environments/Courtyard_TwoApproach.jpeg",
+    "bridge_from_prev": "visual_theme_bridge from scroll to the sunlit Athenian courtyard it describes",
+    "action": "@Socrate sits calmly beside the fountain while @Kallias enters from screen-right.",
+    "camera_move": "Gentle eye-level lateral tracking glide.",
+    "spoken_text_exact": "contenait autre chose. Un dialogue. Un jeune homme, Kallias, et un vieil homme qui pose trop de questions."
+  },
+  {
+    "id": "V2-03",
+    "act": 1,
+    "start_s": 15.4,
+    "end_s": 21.21,
+    "speaker": "SOCRATE",
+    "language": "fr",
+    "tier": "LIPSYNC_SPEAKING",
+    "lipsync_track": "track_a_audio_driven_musetalk",
+    "handles": [
+      "@Socrate",
+      "@AthenianCourtyard"
+    ],
+    "plate": "assets/environments/Socrate_Speaking_A.jpeg",
+    "bridge_from_prev": "eyeline_match cut into @Socrate screen-left looking right toward arriving @Kallias",
+    "action": "@Socrate speaks warmly from screen-left with a welcoming nod.",
+    "camera_move": "Subtle handheld breathing drift on 85mm close-up.",
+    "spoken_text_exact": "Te voilà, Kallias. Tu reviens de l’atelier des tisseuses ?"
+  },
+  {
+    "id": "V2-04",
+    "act": 1,
+    "start_s": 21.21,
+    "end_s": 25.11,
+    "speaker": "KALLIAS",
+    "language": "fr",
+    "tier": "LIPSYNC_SPEAKING",
+    "lipsync_track": "track_a_audio_driven_musetalk",
+    "handles": [
+      "@Kallias",
+      "@AthenianCourtyard"
+    ],
+    "plate": "assets/environments/Kallias_Speaking_A.jpeg",
+    "bridge_from_prev": "eyeline_match reverse cut across 180-degree axis to @Kallias screen-right looking left",
+    "action": "@Kallias speaks earnestly with furrowed brow and natural breath.",
+    "camera_move": "Locked-off intimate 85mm portrait.",
+    "spoken_text_exact": "J’en viens, Socrate. Et j’y ai vu une chose qui ne me laisse pas en paix."
+  },
+  {
+    "id": "V2-05",
+    "act": 1,
+    "start_s": 25.11,
+    "end_s": 32.58,
+    "speaker": "SOCRATE",
+    "language": "fr",
+    "tier": "LIPSYNC_SPEAKING",
+    "lipsync_track": "track_a_audio_driven_musetalk",
+    "handles": [
+      "@Socrate",
+      "@AthenianCourtyard"
+    ],
+    "plate": "assets/environments/Socrate_Speaking_B.jpeg",
+    "bridge_from_prev": "eyeline_match reverse cut back to @Socrate screen-left inviting him to sit",
+    "action": "@Socrate gestures gently with one weathered hand as he listens and invites the story.",
+    "camera_move": "Very slow push-in toward @Socrate.",
+    "spoken_text_exact": "Raconte. Les choses qui ne laissent pas en paix sont les seules qui méritent qu’on s’assoie."
+  },
+  {
+    "id": "V2-06",
+    "act": 1,
+    "start_s": 32.58,
+    "end_s": 38.4,
+    "speaker": "KALLIAS",
+    "language": "fr",
+    "tier": "LIPSYNC_SPEAKING",
+    "lipsync_track": "track_a_audio_driven_musetalk",
+    "handles": [
+      "@Kallias",
+      "@AthenianCourtyard"
+    ],
+    "plate": "assets/environments/Kallias_Speaking_A.jpeg",
+    "bridge_from_prev": "eyeline_match cut to @Kallias screen-right beginning his tale",
+    "action": "@Kallias leans slightly forward describing the weavers and the architect.",
+    "camera_move": "Subtle steady dolly in on 85mm.",
+    "spoken_text_exact": "Les tisseuses ne travaillent pas seules. Un architecte les conseille : il ne regarde que les proportions."
+  },
+  {
+    "id": "V2-07",
+    "act": 1,
+    "start_s": 38.4,
+    "end_s": 44.2,
+    "speaker": "KALLIAS",
+    "language": "fr",
+    "tier": "HERO_MOTION",
+    "lipsync_track": "cutaway_vo",
+    "handles": [
+      "@WeaversWorkshop"
+    ],
+    "cutaway_reason": "Illustrates the weavers' geometric looms described by Kallias",
+    "plate": "assets/environments/WeaversWorkshop.jpeg",
+    "bridge_from_prev": "motivated_cutaway on the word proportions into sunlit looms",
+    "action": "A weaver's hands glide a wooden shuttle with golden thread across taut linen warp.",
+    "camera_move": "Slow steady push-in toward woven squares.",
+    "spoken_text_exact": "Il veut que le petit réponde au grand, que le motif vu de près"
+  },
+  {
+    "id": "V2-08",
+    "act": 1,
+    "start_s": 44.2,
+    "end_s": 50.8,
+    "speaker": "KALLIAS",
+    "language": "fr",
+    "tier": "HERO_MOTION",
+    "lipsync_track": "cutaway_vo",
+    "handles": [
+      "@CourtyardFountainClose"
+    ],
+    "cutaway_reason": "Illustrates the reflection of a face in calm water named by Kallias",
+    "plate": "assets/environments/CourtyardFountainClose.jpeg",
+    "bridge_from_prev": "motivated_cutaway into calm water mirror inside @AthenianCourtyard",
+    "action": "A single water drop forms concentric ripples across the column reflection and settles.",
+    "camera_move": "Locked-off 85mm overhead tripod shot.",
+    "spoken_text_exact": "soit l’image du motif vu de loin, comme un visage dans l’eau calme."
+  },
+  {
+    "id": "V2-09",
+    "act": 1,
+    "start_s": 50.8,
+    "end_s": 57.55,
+    "speaker": "KALLIAS",
+    "language": "fr",
+    "tier": "HERO_MOTION",
+    "lipsync_track": "cutaway_vo",
+    "handles": [
+      "@BronzeSmithy"
+    ],
+    "cutaway_reason": "Illustrates the blacksmith forging indivisible bronze rings",
+    "plate": "assets/environments/BronzeSmithy.jpeg",
+    "bridge_from_prev": "motivated_cutaway on the word forgeron to glowing hearth and bronze rings",
+    "action": "The blacksmith gently turns a gleaming indivisible bronze ring on the worn anvil.",
+    "camera_move": "Slow dolly in on the neat row of rings.",
+    "spoken_text_exact": "Et un forgeron leur fournit des anneaux : chacun forgé à part, indivisible, ne devant rien aux autres."
+  },
+  {
+    "id": "V2-10",
+    "act": 1,
+    "start_s": 57.55,
+    "end_s": 59.76,
+    "speaker": "SOCRATE",
+    "language": "fr",
+    "tier": "LIPSYNC_SPEAKING",
+    "lipsync_track": "track_a_audio_driven_musetalk",
+    "handles": [
+      "@Socrate",
+      "@AthenianCourtyard"
+    ],
+    "plate": "assets/environments/Socrate_Speaking_B.jpeg",
+    "bridge_from_prev": "reaction_cut back to @Socrate screen-left asking his crisp question",
+    "action": "@Socrate raises an eyebrow gently and poses the short question.",
+    "camera_move": "Static tight 85mm portrait.",
+    "spoken_text_exact": "Et quand ils ne s’accordent pas ?"
+  },
+  {
+    "id": "V2-11",
+    "act": 1,
+    "start_s": 59.76,
+    "end_s": 65.8,
+    "speaker": "KALLIAS",
+    "language": "fr",
+    "tier": "LIPSYNC_SPEAKING",
+    "lipsync_track": "track_a_audio_driven_musetalk",
+    "handles": [
+      "@Kallias",
+      "@AthenianCourtyard"
+    ],
+    "plate": "assets/environments/Kallias_Speaking_A.jpeg",
+    "bridge_from_prev": "eyeline_match cut back to @Kallias screen-right carrying the emotional turn",
+    "action": "@Kallias speaks earnestly describing the twenty-four-fold cloth.",
+    "camera_move": "Slow subtle push-in.",
+    "spoken_text_exact": "C’est là ma peine. L’architecte a voulu une étoffe parfaite, à vingt-quatre plis."
+  },
+  {
+    "id": "V2-12",
+    "act": 1,
+    "start_s": 65.8,
+    "end_s": 72.1,
+    "speaker": "KALLIAS",
+    "language": "fr",
+    "tier": "HERO_MOTION",
+    "lipsync_track": "cutaway_vo",
+    "handles": [
+      "@Tapestry24Fold"
+    ],
+    "cutaway_reason": "Reveals the shimmering 24-fold pleated indigo-and-gold tapestry",
+    "plate": "assets/props/Tapestry24Fold.jpeg",
+    "bridge_from_prev": "motivated_cutaway onto the twenty-four-fold pleated fabric",
+    "action": "Late-afternoon golden sunlight glides slowly over taut metal-threaded pleats.",
+    "camera_move": "Slow lateral tracking macro glide parallel to pleats.",
+    "spoken_text_exact": "Plus parfaite que toutes. Et pour l’obtenir, il a fallu fondre ensemble les anneaux du forgeron."
+  },
+  {
+    "id": "V2-13",
+    "act": 1,
+    "start_s": 72.1,
+    "end_s": 77.46,
+    "speaker": "KALLIAS",
+    "language": "fr",
+    "tier": "LIPSYNC_SPEAKING",
+    "lipsync_track": "track_a_audio_driven_musetalk",
+    "handles": [
+      "@Kallias",
+      "@AthenianCourtyard"
+    ],
+    "plate": "assets/environments/Kallias_Speaking_B.jpeg",
+    "bridge_from_prev": "cut back to @Kallias tight close-up for the paradox line",
+    "action": "@Kallias speaks softly with quiet wonder that the taut string sings.",
+    "camera_move": "Locked-off tight 85mm portrait.",
+    "spoken_text_exact": "L’étoffe est sans défaut pour l’œil, Socrate. Et pourtant, quand on la tend, la corde chante."
+  },
+  {
+    "id": "V2-14",
+    "act": 1,
+    "start_s": 77.46,
+    "end_s": 84.88,
+    "speaker": "SOCRATE",
+    "language": "fr",
+    "tier": "LIPSYNC_SPEAKING",
+    "lipsync_track": "track_a_audio_driven_musetalk",
+    "handles": [
+      "@Socrate",
+      "@AthenianCourtyard"
+    ],
+    "plate": "assets/environments/Socrate_Speaking_A.jpeg",
+    "bridge_from_prev": "eyeline_match cut back to @Socrate screen-left reframing perfection",
+    "action": "@Socrate speaks warmly with gentle curiosity and subtle nod.",
+    "camera_move": "Subtle slow push-in.",
+    "spoken_text_exact": "Et si elle était parfaite de deux façons, et que ces deux perfections ne s’accordaient pas ?"
+  },
+  {
+    "id": "V2-15",
+    "act": 1,
+    "start_s": 84.88,
+    "end_s": 90.46,
+    "speaker": "KALLIAS",
+    "language": "fr",
+    "tier": "LIPSYNC_SPEAKING",
+    "lipsync_track": "track_a_audio_driven_musetalk",
+    "handles": [
+      "@Kallias",
+      "@AthenianCourtyard"
+    ],
+    "plate": "assets/environments/Kallias_Speaking_B.jpeg",
+    "bridge_from_prev": "eyeline_match cut to @Kallias screen-right as the metaphor clicks",
+    "action": "@Kallias lights up with sudden clarity as he speaks the lyre line.",
+    "camera_move": "Static tight 85mm close-up.",
+    "spoken_text_exact": "Alors elle serait parfaite, et pourtant tendue. Comme la corde d’une lyre."
+  },
+  {
+    "id": "V2-16",
+    "act": 1,
+    "start_s": 90.46,
+    "end_s": 97.15,
+    "speaker": "SOCRATE",
+    "language": "fr",
+    "tier": "LIPSYNC_SPEAKING",
+    "lipsync_track": "track_a_audio_driven_musetalk",
+    "handles": [
+      "@Socrate",
+      "@AthenianCourtyard"
+    ],
+    "plate": "assets/environments/Socrate_Speaking_B.jpeg",
+    "bridge_from_prev": "eyeline_match cut back to @Socrate screen-left landing the insight",
+    "action": "@Socrate speaks tenderly with knowing eyes and calm smile.",
+    "camera_move": "Subtle locked-off close-up.",
+    "spoken_text_exact": "Et n’est-ce pas la corde tendue, Kallias, qui seule donne une note ?"
+  },
+  {
+    "id": "V2-17",
+    "act": 1,
+    "start_s": 97.15,
+    "end_s": 99.55,
+    "speaker": "KALLIAS",
+    "language": "fr",
+    "tier": "LIPSYNC_SPEAKING",
+    "lipsync_track": "track_a_audio_driven_musetalk",
+    "handles": [
+      "@Kallias",
+      "@AthenianCourtyard"
+    ],
+    "plate": "assets/environments/Kallias_Speaking_B.jpeg",
+    "bridge_from_prev": "quick eyeline_match beat cut back to @Kallias screen-right",
+    "action": "@Kallias speaks briskly in astonished relief.",
+    "camera_move": "Static tight 85mm close-up.",
+    "spoken_text_exact": "Tu veux dire que le chant n’est pas une faute ?"
+  },
+  {
+    "id": "V2-18",
+    "act": 1,
+    "start_s": 99.55,
+    "end_s": 104.3,
+    "speaker": "SOCRATE",
+    "language": "fr",
+    "tier": "LIPSYNC_SPEAKING",
+    "lipsync_track": "track_a_audio_driven_musetalk",
+    "handles": [
+      "@Socrate",
+      "@AthenianCourtyard"
+    ],
+    "plate": "assets/environments/Socrate_Smile.jpeg",
+    "bridge_from_prev": "axial reaction cut into @Socrate warm smile",
+    "action": "@Socrate smiles warmly and leans forward slightly as he speaks.",
+    "camera_move": "Slow gentle dolly in.",
+    "spoken_text_exact": "Je veux dire qu’il faut l’écouter avant de le juger."
+  },
+  {
+    "id": "V2-19",
+    "act": 1,
+    "start_s": 104.3,
+    "end_s": 109.13,
+    "speaker": "SOCRATE",
+    "language": "fr",
+    "tier": "HERO_MOTION",
+    "lipsync_track": "cutaway_vo",
+    "handles": [
+      "@AncientLyre"
+    ],
+    "cutaway_reason": "Visual resonance of the vibrating lyre string illustrating the notes question",
+    "plate": "assets/props/AncientLyre.jpeg",
+    "bridge_from_prev": "motivated_cutaway to the taut bronze-gut string in golden light",
+    "action": "A fingertip plucks the taut lyre string; it shimmers in slow motion among dust motes.",
+    "camera_move": "Locked-off extreme macro 85mm.",
+    "spoken_text_exact": "Combien de notes chante ton étoffe ?"
+  },
+  {
+    "id": "V2-20",
+    "act": 1,
+    "start_s": 109.13,
+    "end_s": 114.2,
+    "speaker": "KALLIAS",
+    "language": "fr",
+    "tier": "LIPSYNC_SPEAKING",
+    "lipsync_track": "track_a_audio_driven_musetalk",
+    "handles": [
+      "@Kallias",
+      "@AthenianCourtyard"
+    ],
+    "plate": "assets/environments/Kallias_Speaking_A.jpeg",
+    "bridge_from_prev": "cut back to @Kallias screen-right answering honestly",
+    "action": "@Kallias speaks earnestly, mentioning the fifty-one counted notes.",
+    "camera_move": "Subtle slow push-in.",
+    "spoken_text_exact": "Une infinité, dit le forgeron. Mais je n’ai pu en compter que cinquante et une,"
+  },
+  {
+    "id": "V2-21",
+    "act": 1,
+    "start_s": 114.2,
+    "end_s": 119.31,
+    "speaker": "KALLIAS",
+    "language": "fr",
+    "tier": "STILL_KB",
+    "lipsync_track": "cutaway_vo",
+    "handles": [
+      "@Kallias",
+      "@AthenianCourtyard"
+    ],
+    "cutaway_reason": "Shows Kallias etching verified tally marks on his wax tablet",
+    "plate": "assets/environments/Kallias_WaxTablet.jpeg",
+    "bridge_from_prev": "axial_cut down to @Kallias holding bronze stylus over wax tablet",
+    "action": "@Kallias inspects neat tally marks on his wooden beeswax tablet.",
+    "camera_move": "Gentle slow Ken Burns push-in.",
+    "spoken_text_exact": "et j’ai voulu que chacune soit vérifiée par quelqu’un qui ne me croit pas sur parole."
+  },
+  {
+    "id": "V2-22",
+    "act": 2,
+    "start_s": 119.31,
+    "end_s": 122.21,
+    "speaker": "CHIME",
+    "language": "fr",
+    "tier": "STILL_KB",
+    "lipsync_track": "none_vo",
+    "handles": [
+      "@AthenianCourtyard",
+      "@Socrate",
+      "@Kallias"
+    ],
+    "plate": "assets/environments/AthenianCourtyard_TwoShot.jpeg",
+    "bridge_from_prev": "pull_back to calm establishing two-shot on golden-ratio transition chime",
+    "action": "Wide peaceful tableau of @Socrate and @Kallias seated together in warm sunlight.",
+    "camera_move": "Very slow pull-out during chime decay.",
+    "spoken_text_exact": ""
+  },
+  {
+    "id": "V2-23",
+    "act": 2,
+    "start_s": 122.21,
+    "end_s": 130.6,
+    "speaker": "VOIX OFF",
+    "language": "fr",
+    "tier": "STILL_KB",
+    "lipsync_track": "none_vo",
+    "handles": [
+      "@Tapestry24Fold"
+    ],
+    "plate": "assets/props/Tapestry24Fold.jpeg",
+    "bridge_from_prev": "visual_match_cut echoing the twenty-four-fold motif into Act II narration",
+    "action": "Macro view of the crisp 24-fold pleats and golden filament geometry.",
+    "camera_move": "Slow Ken Burns zoom-in.",
+    "spoken_text_exact": "L’étoffe à vingt-quatre plis existe. C’est le réseau de Leech,"
+  },
+  {
+    "id": "V2-24",
+    "act": 2,
+    "start_s": 130.6,
+    "end_s": 139.5,
+    "speaker": "VOIX OFF",
+    "language": "fr",
+    "tier": "HERO_MOTION",
+    "lipsync_track": "none_vo",
+    "handles": [
+      "@LeechGallery"
+    ],
+    "plate": "assets/environments/LeechGallery.jpeg",
+    "bridge_from_prev": "geometric_match_cut from golden pleats to densely packed 24D crystal spheres",
+    "action": "Warm raking light glides over crystal spheres and tiny golden halos outside the band.",
+    "camera_move": "Slow majestic orbital arc.",
+    "spoken_text_exact": "le rangement de sphères le plus serré en dimension 24. On savait que sa zêta avait une infinité de zéros hors de la bande."
+  },
+  {
+    "id": "V2-25",
+    "act": 2,
+    "start_s": 139.5,
+    "end_s": 148.96,
+    "speaker": "VOIX OFF",
+    "language": "fr",
+    "tier": "STILL_KB",
+    "lipsync_track": "none_vo",
+    "handles": [
+      "@LeanStudy"
+    ],
+    "plate": "assets/environments/LeanStudy.jpeg",
+    "bridge_from_prev": "thematic_bridge from verified zeros to quiet mathematician's study",
+    "action": "Quiet twilight desk with brass lamp, eyeglasses, and clean geometric drawings.",
+    "camera_move": "Slow Ken Burns drift left to right.",
+    "spoken_text_exact": "Ce qui est neuf, c’est la vérification : cinquante et un de ces zéros ont été enfermés dans de minuscules disques, et un programme qui n’accepte rien sans preuve, le noyau de l’assistant de preuve Lean, a contrôlé chaque étape."
+  },
+  {
+    "id": "V2-26",
+    "act": 3,
+    "start_s": 148.96,
+    "end_s": 158.0,
+    "speaker": "VOIX OFF",
+    "language": "fr",
+    "tier": "STILL_KB",
+    "lipsync_track": "none_vo",
+    "handles": [
+      "@PapyrusOpen"
+    ],
+    "plate": "assets/props/PapyrusOpen.jpeg",
+    "bridge_from_prev": "bookend_match_cut returning from modern study to opening papyrus",
+    "action": "Sunlight lingers softly on the open scroll as epilogue begins.",
+    "camera_move": "Slow Ken Burns pull-out.",
+    "spoken_text_exact": "Un dernier mot. Ce dialogue n’a jamais été retrouvé. Il n’existe aucun papyrus, aucun Kallias élève de Socrate dans ce rôle."
+  },
+  {
+    "id": "V2-27",
+    "act": 3,
+    "start_s": 158.0,
+    "end_s": 167.2,
+    "speaker": "VOIX OFF",
+    "language": "fr",
+    "tier": "STILL_KB",
+    "lipsync_track": "none_vo",
+    "handles": [
+      "@TempleSteps"
+    ],
+    "plate": "assets/environments/TempleSteps.jpeg",
+    "bridge_from_prev": "atmospheric_bridge ascending marble sanctuary steps toward Plato's dialogues",
+    "action": "Golden sea mist drifts softly over ancient white marble steps.",
+    "camera_move": "Slow Ken Burns upward tilt.",
+    "spoken_text_exact": "C’est une fiction, écrite en 2026, à la manière de Platon. Platon a bien imaginé, dans le Politique, l’art royal comme un tissage, et dans la République, le fuseau de la Nécessité filé par les Moires."
+  },
+  {
+    "id": "V2-28",
+    "act": 3,
+    "start_s": 167.2,
+    "end_s": 177.3,
+    "speaker": "VOIX OFF",
+    "language": "fr",
+    "tier": "STILL_KB",
+    "lipsync_track": "none_vo",
+    "handles": [
+      "@PlatoPolyhedra"
+    ],
+    "plate": "assets/props/Plato_Polyhedra_Marble.jpeg",
+    "bridge_from_prev": "motivated_cutaway onto carved marble Platonic solids for the Timaeus beat",
+    "action": "Cube, octahedron, and dodecahedron in carved marble catch warm portico sunlight.",
+    "camera_move": "Slow Ken Burns dolly in.",
+    "spoken_text_exact": "Il a bien construit la matière, dans le Timée, à partir de solides parfaits."
+  },
+  {
+    "id": "V2-29",
+    "act": 3,
+    "start_s": 177.3,
+    "end_s": 185.0,
+    "speaker": "VOIX OFF",
+    "language": "fr",
+    "tier": "STILL_KB",
+    "lipsync_track": "none_vo",
+    "handles": [
+      "@Socrate",
+      "@AthenianCourtyard"
+    ],
+    "plate": "assets/environments/Socrate_Contemplative.jpeg",
+    "bridge_from_prev": "character_echo returning gently to @Socrate quiet gaze",
+    "action": "@Socrate gazes calmly across the sunlit olive courtyard in serene reflection.",
+    "camera_move": "Slow gentle Ken Burns push-in.",
+    "spoken_text_exact": "Mais il ne pouvait pas savoir que la perfection elle-même peut être frustrée."
+  },
+  {
+    "id": "V2-30",
+    "act": 3,
+    "start_s": 185.0,
+    "end_s": 191.79,
+    "speaker": "VOIX OFF",
+    "language": "fr",
+    "tier": "STILL_KB",
+    "lipsync_track": "none_vo",
+    "handles": [
+      "@PapyrusSunset"
+    ],
+    "plate": "assets/props/PapyrusSunset.jpeg",
+    "bridge_from_prev": "closing_bookend from @Socrate gaze to tied papyrus scroll at sunset",
+    "action": "Warm amber twilight settles on the tied papyrus beside the fountain.",
+    "camera_move": "Slow peaceful Ken Burns pull-out with fade to black.",
+    "spoken_text_exact": "Les cinquante et un zéros, eux, sont réels."
+  }
+]

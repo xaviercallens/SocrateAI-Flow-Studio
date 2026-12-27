@@ -1,0 +1,437 @@
+{
+  "v21_path": "06_v2_1_smooth/Socrate_Kallias_v2_1_LIPSYNC_STAB_480p.mp4",
+  "v3_path": "04_master_v3/Socrate_Kallias_v3_LIVING_CAMTRANS_480p.mp4",
+  "summary": {
+    "speaking_avg_body_mot_v21": 0.3562,
+    "speaking_avg_body_mot_v3": 5.6724,
+    "speaking_body_mot_gain_x": 15.9,
+    "speaking_avg_mouth_mot_v21": 1.1803,
+    "speaking_avg_mouth_mot_v3": 5.9316,
+    "all_shots_avg_body_mot_v21": 5.2982,
+    "all_shots_avg_body_mot_v3": 8.2331,
+    "max_cut_mae_v21": 112.47,
+    "max_cut_mae_v3": 122.65
+  },
+  "per_shot": {
+    "V2-01": {
+      "speaker": "VOIX OFF",
+      "tier": "HERO_MOTION",
+      "v21": {
+        "body_mot": 20.3181,
+        "mouth_mot": 17.0284,
+        "cut_mae": 0.0
+      },
+      "v3": {
+        "body_mot": 20.3205,
+        "mouth_mot": 17.0271,
+        "cut_mae": 0.0
+      }
+    },
+    "V2-02": {
+      "speaker": "VOIX OFF",
+      "tier": "HERO_MOTION",
+      "v21": {
+        "body_mot": 11.5303,
+        "mouth_mot": 7.3662,
+        "cut_mae": 15.02
+      },
+      "v3": {
+        "body_mot": 11.2422,
+        "mouth_mot": 7.0832,
+        "cut_mae": 15.02
+      }
+    },
+    "V2-03": {
+      "speaker": "SOCRATE",
+      "tier": "LIPSYNC_SPEAKING",
+      "v21": {
+        "body_mot": 0.0364,
+        "mouth_mot": 0.3902,
+        "cut_mae": 26.19
+      },
+      "v3": {
+        "body_mot": 9.0231,
+        "mouth_mot": 9.8108,
+        "cut_mae": 30.0
+      }
+    },
+    "V2-04": {
+      "speaker": "KALLIAS",
+      "tier": "LIPSYNC_SPEAKING",
+      "v21": {
+        "body_mot": 0.0078,
+        "mouth_mot": 0.6204,
+        "cut_mae": 43.29
+      },
+      "v3": {
+        "body_mot": 4.245,
+        "mouth_mot": 3.2228,
+        "cut_mae": 42.28
+      }
+    },
+    "V2-05": {
+      "speaker": "SOCRATE",
+      "tier": "LIPSYNC_SPEAKING",
+      "v21": {
+        "body_mot": 0.0238,
+        "mouth_mot": 0.7313,
+        "cut_mae": 0.02
+      },
+      "v3": {
+        "body_mot": 9.5543,
+        "mouth_mot": 10.2703,
+        "cut_mae": 2.67
+      }
+    },
+    "V2-06": {
+      "speaker": "KALLIAS",
+      "tier": "LIPSYNC_SPEAKING",
+      "v21": {
+        "body_mot": 0.004,
+        "mouth_mot": 0.4195,
+        "cut_mae": 0.02
+      },
+      "v3": {
+        "body_mot": 3.3158,
+        "mouth_mot": 1.6948,
+        "cut_mae": 8.37
+      }
+    },
+    "V2-07": {
+      "speaker": "KALLIAS",
+      "tier": "HERO_MOTION",
+      "v21": {
+        "body_mot": 20.2089,
+        "mouth_mot": 18.6271,
+        "cut_mae": 28.8
+      },
+      "v3": {
+        "body_mot": 20.1564,
+        "mouth_mot": 18.5981,
+        "cut_mae": 49.83
+      }
+    },
+    "V2-08": {
+      "speaker": "KALLIAS",
+      "tier": "HERO_MOTION",
+      "v21": {
+        "body_mot": 6.0145,
+        "mouth_mot": 16.4234,
+        "cut_mae": 27.85
+      },
+      "v3": {
+        "body_mot": 5.8126,
+        "mouth_mot": 16.1909,
+        "cut_mae": 40.73
+      }
+    },
+    "V2-09": {
+      "speaker": "KALLIAS",
+      "tier": "HERO_MOTION",
+      "v21": {
+        "body_mot": 9.3521,
+        "mouth_mot": 3.6566,
+        "cut_mae": 12.87
+      },
+      "v3": {
+        "body_mot": 8.6608,
+        "mouth_mot": 2.4301,
+        "cut_mae": 33.98
+      }
+    },
+    "V2-10": {
+      "speaker": "SOCRATE",
+      "tier": "LIPSYNC_SPEAKING",
+      "v21": {
+        "body_mot": 2.899,
+        "mouth_mot": 3.9442,
+        "cut_mae": 16.23
+      },
+      "v3": {
+        "body_mot": 7.8084,
+        "mouth_mot": 8.8231,
+        "cut_mae": 42.34
+      }
+    },
+    "V2-11": {
+      "speaker": "KALLIAS",
+      "tier": "LIPSYNC_SPEAKING",
+      "v21": {
+        "body_mot": 0.0065,
+        "mouth_mot": 0.6544,
+        "cut_mae": 27.05
+      },
+      "v3": {
+        "body_mot": 3.6909,
+        "mouth_mot": 2.3884,
+        "cut_mae": 42.93
+      }
+    },
+    "V2-12": {
+      "speaker": "KALLIAS",
+      "tier": "HERO_MOTION",
+      "v21": {
+        "body_mot": 1.5207,
+        "mouth_mot": 3.295,
+        "cut_mae": 7.59
+      },
+      "v3": {
+        "body_mot": 0.9565,
+        "mouth_mot": 3.0423,
+        "cut_mae": 46.71
+      }
+    },
+    "V2-13": {
+      "speaker": "KALLIAS",
+      "tier": "LIPSYNC_SPEAKING",
+      "v21": {
+        "body_mot": 1.4594,
+        "mouth_mot": 2.8662,
+        "cut_mae": 0.25
+      },
+      "v3": {
+        "body_mot": 4.6761,
+        "mouth_mot": 6.1286,
+        "cut_mae": 0.22
+      }
+    },
+    "V2-14": {
+      "speaker": "SOCRATE",
+      "tier": "LIPSYNC_SPEAKING",
+      "v21": {
+        "body_mot": 0.018,
+        "mouth_mot": 0.4522,
+        "cut_mae": 47.42
+      },
+      "v3": {
+        "body_mot": 7.4599,
+        "mouth_mot": 5.0309,
+        "cut_mae": 41.16
+      }
+    },
+    "V2-15": {
+      "speaker": "KALLIAS",
+      "tier": "LIPSYNC_SPEAKING",
+      "v21": {
+        "body_mot": 0.0623,
+        "mouth_mot": 1.7419,
+        "cut_mae": 63.24
+      },
+      "v3": {
+        "body_mot": 4.3317,
+        "mouth_mot": 7.0004,
+        "cut_mae": 75.47
+      }
+    },
+    "V2-16": {
+      "speaker": "SOCRATE",
+      "tier": "LIPSYNC_SPEAKING",
+      "v21": {
+        "body_mot": 0.025,
+        "mouth_mot": 0.5464,
+        "cut_mae": 46.16
+      },
+      "v3": {
+        "body_mot": 8.4395,
+        "mouth_mot": 7.6837,
+        "cut_mae": 46.38
+      }
+    },
+    "V2-17": {
+      "speaker": "KALLIAS",
+      "tier": "LIPSYNC_SPEAKING",
+      "v21": {
+        "body_mot": 0.0615,
+        "mouth_mot": 1.9825,
+        "cut_mae": 61.62
+      },
+      "v3": {
+        "body_mot": 4.0094,
+        "mouth_mot": 4.1454,
+        "cut_mae": 47.95
+      }
+    },
+    "V2-18": {
+      "speaker": "SOCRATE",
+      "tier": "LIPSYNC_SPEAKING",
+      "v21": {
+        "body_mot": 0.0195,
+        "mouth_mot": 0.3951,
+        "cut_mae": 15.58
+      },
+      "v3": {
+        "body_mot": 3.9627,
+        "mouth_mot": 9.0496,
+        "cut_mae": 37.39
+      }
+    },
+    "V2-19": {
+      "speaker": "SOCRATE",
+      "tier": "HERO_MOTION",
+      "v21": {
+        "body_mot": 8.0637,
+        "mouth_mot": 7.3425,
+        "cut_mae": 6.86
+      },
+      "v3": {
+        "body_mot": 7.5806,
+        "mouth_mot": 6.9938,
+        "cut_mae": 54.02
+      }
+    },
+    "V2-20": {
+      "speaker": "KALLIAS",
+      "tier": "LIPSYNC_SPEAKING",
+      "v21": {
+        "body_mot": 0.008,
+        "mouth_mot": 0.5996,
+        "cut_mae": 36.42
+      },
+      "v3": {
+        "body_mot": 3.2242,
+        "mouth_mot": 1.8617,
+        "cut_mae": 64.74
+      }
+    },
+    "V2-21": {
+      "speaker": "KALLIAS",
+      "tier": "STILL_KB",
+      "v21": {
+        "body_mot": 4.8333,
+        "mouth_mot": 7.928,
+        "cut_mae": 17.38
+      },
+      "v3": {
+        "body_mot": 4.6361,
+        "mouth_mot": 7.7541,
+        "cut_mae": 67.56
+      }
+    },
+    "V2-22": {
+      "speaker": "CHIME",
+      "tier": "STILL_KB",
+      "v21": {
+        "body_mot": 13.3518,
+        "mouth_mot": 12.896,
+        "cut_mae": 29.34
+      },
+      "v3": {
+        "body_mot": 14.9289,
+        "mouth_mot": 13.192,
+        "cut_mae": 29.49
+      }
+    },
+    "V2-23": {
+      "speaker": "VOIX OFF",
+      "tier": "STILL_KB",
+      "v21": {
+        "body_mot": 2.524,
+        "mouth_mot": 3.4273,
+        "cut_mae": 112.47
+      },
+      "v3": {
+        "body_mot": 2.5089,
+        "mouth_mot": 3.4003,
+        "cut_mae": 122.65
+      }
+    },
+    "V2-24": {
+      "speaker": "VOIX OFF",
+      "tier": "HERO_MOTION",
+      "v21": {
+        "body_mot": 6.7671,
+        "mouth_mot": 11.7145,
+        "cut_mae": 0.35
+      },
+      "v3": {
+        "body_mot": 7.2921,
+        "mouth_mot": 12.3525,
+        "cut_mae": 0.34
+      }
+    },
+    "V2-25": {
+      "speaker": "VOIX OFF",
+      "tier": "STILL_KB",
+      "v21": {
+        "body_mot": 4.8547,
+        "mouth_mot": 9.2712,
+        "cut_mae": 17.82
+      },
+      "v3": {
+        "body_mot": 4.6545,
+        "mouth_mot": 9.1111,
+        "cut_mae": 22.59
+      }
+    },
+    "V2-26": {
+      "speaker": "VOIX OFF",
+      "tier": "STILL_KB",
+      "v21": {
+        "body_mot": 3.8755,
+        "mouth_mot": 4.8384,
+        "cut_mae": 88.82
+      },
+      "v3": {
+        "body_mot": 19.3564,
+        "mouth_mot": 19.2364,
+        "cut_mae": 88.54
+      }
+    },
+    "V2-27": {
+      "speaker": "VOIX OFF",
+      "tier": "STILL_KB",
+      "v21": {
+        "body_mot": 15.1641,
+        "mouth_mot": 15.8845,
+        "cut_mae": 16.4
+      },
+      "v3": {
+        "body_mot": 15.0234,
+        "mouth_mot": 15.604,
+        "cut_mae": 30.38
+      }
+    },
+    "V2-28": {
+      "speaker": "VOIX OFF",
+      "tier": "STILL_KB",
+      "v21": {
+        "body_mot": 0.8787,
+        "mouth_mot": 0.5478,
+        "cut_mae": 30.57
+      },
+      "v3": {
+        "body_mot": 5.5839,
+        "mouth_mot": 7.8154,
+        "cut_mae": 34.28
+      }
+    },
+    "V2-29": {
+      "speaker": "VOIX OFF",
+      "tier": "STILL_KB",
+      "v21": {
+        "body_mot": 6.0351,
+        "mouth_mot": 5.2855,
+        "cut_mae": 7.36
+      },
+      "v3": {
+        "body_mot": 5.7346,
+        "mouth_mot": 4.9625,
+        "cut_mae": 13.58
+      }
+    },
+    "V2-30": {
+      "speaker": "VOIX OFF",
+      "tier": "STILL_KB",
+      "v21": {
+        "body_mot": 19.0222,
+        "mouth_mot": 17.3499,
+        "cut_mae": 17.62
+      },
+      "v3": {
+        "body_mot": 18.8046,
+        "mouth_mot": 17.1737,
+        "cut_mae": 23.22
+      }
+    }
+  }
+}

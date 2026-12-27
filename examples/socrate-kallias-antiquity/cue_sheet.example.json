@@ -1,0 +1,386 @@
+{
+  "title": "Le dialogue retrouvé — Kallias, ou de la corde tendue (v2, 3 min)",
+  "language": "fr",
+  "total_duration_s": 191.79,
+  "reused_from_v1": true,
+  "tts_api_calls": 0,
+  "tts_model": "gemini-3.8-flash-tts",
+  "voices": {
+    "VOIX OFF": "voice_omuan1eg2w9j",
+    "SOCRATE": "voice_46ae2rh3tyv2",
+    "KALLIAS": "voice_uawemh1ki0di"
+  },
+  "loudness": {
+    "integrated_lufs": -14.25,
+    "true_peak_dbtp": -0.98,
+    "lra_lu": 4.7
+  },
+  "events": [
+    {
+      "kind": "PAUSE",
+      "act": 1,
+      "speaker": "",
+      "text": "opening_ambience",
+      "duration_s": 1.8,
+      "start_s": 0.0,
+      "end_s": 1.8,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 1,
+      "speaker": "VOIX OFF",
+      "text": "On raconte qu’un rouleau de papyrus, longtemps pris pour un inventaire de tisserands, contenait autre chose. Un dialogue. Un jeune homme, Kallias, et un vieil homme qui pose trop de questions.",
+      "v1_index": 1,
+      "duration_s": 13.25,
+      "start_s": 1.8,
+      "end_s": 15.05,
+      "wav_path": "audio/chunks/s48_001_VOIX_OFF_5b795c0b2ae9.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 1,
+      "speaker": "",
+      "text": "turn_pause",
+      "duration_s": 0.35,
+      "start_s": 15.05,
+      "end_s": 15.4,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 1,
+      "speaker": "SOCRATE",
+      "text": "Te voilà, Kallias. Tu reviens de l’atelier des tisseuses ?",
+      "v1_index": 3,
+      "duration_s": 5.46,
+      "start_s": 15.4,
+      "end_s": 20.86,
+      "wav_path": "audio/chunks/s48_003_SOCRATE_c64f07b129d4.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 1,
+      "speaker": "",
+      "text": "turn_pause",
+      "duration_s": 0.35,
+      "start_s": 20.86,
+      "end_s": 21.21,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 1,
+      "speaker": "KALLIAS",
+      "text": "J’en viens, Socrate. Et j’y ai vu une chose qui ne me laisse pas en paix.",
+      "v1_index": 5,
+      "duration_s": 3.55,
+      "start_s": 21.21,
+      "end_s": 24.76,
+      "wav_path": "audio/chunks/s48_005_KALLIAS_8120d0c0f36d.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 1,
+      "speaker": "",
+      "text": "turn_pause",
+      "duration_s": 0.35,
+      "start_s": 24.76,
+      "end_s": 25.11,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 1,
+      "speaker": "SOCRATE",
+      "text": "Raconte. Les choses qui ne laissent pas en paix sont les seules qui méritent qu’on s’assoie.",
+      "v1_index": 7,
+      "duration_s": 7.12,
+      "start_s": 25.11,
+      "end_s": 32.23,
+      "wav_path": "audio/chunks/s48_007_SOCRATE_40505e894481.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 1,
+      "speaker": "",
+      "text": "turn_pause",
+      "duration_s": 0.35,
+      "start_s": 32.23,
+      "end_s": 32.58,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 1,
+      "speaker": "KALLIAS",
+      "text": "Les tisseuses ne travaillent pas seules. Un architecte les conseille : il ne regarde que les proportions. Il veut que le petit réponde au grand, que le motif vu de près soit l’image du motif vu de loin, comme un visage dans l’eau calme. Et un forgeron leur fournit des anneaux : chacun forgé à part, indivisible, ne devant rien aux autres.",
+      "v1_index": 9,
+      "duration_s": 24.62,
+      "start_s": 32.58,
+      "end_s": 57.2,
+      "wav_path": "audio/chunks/s48_009_KALLIAS_1b9013fe9a0c.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 1,
+      "speaker": "",
+      "text": "turn_pause",
+      "duration_s": 0.35,
+      "start_s": 57.2,
+      "end_s": 57.55,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 1,
+      "speaker": "SOCRATE",
+      "text": "Et quand ils ne s’accordent pas ?",
+      "v1_index": 15,
+      "duration_s": 1.86,
+      "start_s": 57.55,
+      "end_s": 59.41,
+      "wav_path": "audio/chunks/s48_015_SOCRATE_717535777704.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 1,
+      "speaker": "",
+      "text": "turn_pause",
+      "duration_s": 0.35,
+      "start_s": 59.41,
+      "end_s": 59.76,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 1,
+      "speaker": "KALLIAS",
+      "text": "C’est là ma peine. L’architecte a voulu une étoffe parfaite, à vingt-quatre plis. Plus parfaite que toutes. Et pour l’obtenir, il a fallu fondre ensemble les anneaux du forgeron. L’étoffe est sans défaut pour l’œil, Socrate. Et pourtant, quand on la tend, la corde chante.",
+      "v1_index": 17,
+      "duration_s": 17.3,
+      "start_s": 59.76,
+      "end_s": 77.06,
+      "wav_path": "audio/chunks/s48_017_KALLIAS_fa1c07263e60.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 1,
+      "speaker": "",
+      "text": "turn_pause",
+      "duration_s": 0.4,
+      "start_s": 77.06,
+      "end_s": 77.46,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 1,
+      "speaker": "SOCRATE",
+      "text": "Et si elle était parfaite de deux façons, et que ces deux perfections ne s’accordaient pas ?",
+      "v1_index": 24,
+      "duration_s": 7.02,
+      "start_s": 77.46,
+      "end_s": 84.48,
+      "wav_path": "audio/chunks/s48_024_SOCRATE_c6db18a7a35f.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 1,
+      "speaker": "",
+      "text": "turn_pause",
+      "duration_s": 0.4,
+      "start_s": 84.48,
+      "end_s": 84.88,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 1,
+      "speaker": "KALLIAS",
+      "text": "Alors elle serait parfaite, et pourtant tendue. Comme la corde d’une lyre.",
+      "v1_index": 27,
+      "duration_s": 5.23,
+      "start_s": 84.88,
+      "end_s": 90.11,
+      "wav_path": "audio/chunks/s48_027_KALLIAS_928904b7d6d7.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 1,
+      "speaker": "",
+      "text": "turn_pause",
+      "duration_s": 0.35,
+      "start_s": 90.11,
+      "end_s": 90.46,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 1,
+      "speaker": "SOCRATE",
+      "text": "Et n’est-ce pas la corde tendue, Kallias, qui seule donne une note ?",
+      "v1_index": 29,
+      "duration_s": 6.34,
+      "start_s": 90.46,
+      "end_s": 96.8,
+      "wav_path": "audio/chunks/s48_029_SOCRATE_dd9a8994c081.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 1,
+      "speaker": "",
+      "text": "turn_pause",
+      "duration_s": 0.35,
+      "start_s": 96.8,
+      "end_s": 97.15,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 1,
+      "speaker": "KALLIAS",
+      "text": "Tu veux dire que le chant n’est pas une faute ?",
+      "v1_index": 31,
+      "duration_s": 2.05,
+      "start_s": 97.15,
+      "end_s": 99.2,
+      "wav_path": "audio/chunks/s48_031_KALLIAS_1ab06fa52269.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 1,
+      "speaker": "",
+      "text": "turn_pause",
+      "duration_s": 0.35,
+      "start_s": 99.2,
+      "end_s": 99.55,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 1,
+      "speaker": "SOCRATE",
+      "text": "Je veux dire qu’il faut l’écouter avant de le juger. Combien de notes chante ton étoffe ?",
+      "v1_index": 33,
+      "duration_s": 9.23,
+      "start_s": 99.55,
+      "end_s": 108.78,
+      "wav_path": "audio/chunks/s48_033_SOCRATE_1049df29f855.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 1,
+      "speaker": "",
+      "text": "turn_pause",
+      "duration_s": 0.35,
+      "start_s": 108.78,
+      "end_s": 109.13,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 1,
+      "speaker": "KALLIAS",
+      "text": "Une infinité, dit le forgeron. Mais je n’ai pu en compter que cinquante et une, et j’ai voulu que chacune soit vérifiée par quelqu’un qui ne me croit pas sur parole.",
+      "v1_index": 35,
+      "duration_s": 9.58,
+      "start_s": 109.13,
+      "end_s": 118.71,
+      "wav_path": "audio/chunks/s48_035_KALLIAS_0a553f9de727.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 1,
+      "speaker": "",
+      "text": "act1_end",
+      "duration_s": 0.6,
+      "start_s": 118.71,
+      "end_s": 119.31,
+      "wav_path": ""
+    },
+    {
+      "kind": "CHIME",
+      "act": 2,
+      "speaker": "",
+      "text": "act_transition_chime",
+      "duration_s": 2.2,
+      "start_s": 119.31,
+      "end_s": 121.51,
+      "wav_path": ""
+    },
+    {
+      "kind": "PAUSE",
+      "act": 2,
+      "speaker": "",
+      "text": "act2_open",
+      "duration_s": 0.7,
+      "start_s": 121.51,
+      "end_s": 122.21,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 2,
+      "speaker": "VOIX OFF",
+      "text": "L’étoffe à vingt-quatre plis existe. C’est le réseau de Leech, le rangement de sphères le plus serré en dimension 24. On savait que sa zêta avait une infinité de zéros hors de la bande. Ce qui est neuf, c’est la vérification : cinquante et un de ces zéros ont été enfermés dans de minuscules disques, et un programme qui n’accepte rien sans preuve, le noyau de l’assistant de preuve Lean, a contrôlé chaque étape.",
+      "v1_index": 59,
+      "duration_s": 25.75,
+      "start_s": 122.21,
+      "end_s": 147.96,
+      "wav_path": "audio/chunks/s48_059_VOIX_OFF_34e314d25f73.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 3,
+      "speaker": "",
+      "text": "epilogue_breath",
+      "duration_s": 1.0,
+      "start_s": 147.96,
+      "end_s": 148.96,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 3,
+      "speaker": "VOIX OFF",
+      "text": "Un dernier mot. Ce dialogue n’a jamais été retrouvé. Il n’existe aucun papyrus, aucun Kallias élève de Socrate dans ce rôle. C’est une fiction, écrite en 2026, à la manière de Platon. Platon a bien imaginé, dans le Politique, l’art royal comme un tissage, et dans la République, le fuseau de la Nécessité filé par les Moires. Il a bien construit la matière, dans le Timée, à partir de solides parfaits.",
+      "v1_index": 72,
+      "duration_s": 27.94,
+      "start_s": 148.96,
+      "end_s": 176.9,
+      "wav_path": "audio/chunks/s48_072_VOIX_OFF_5f5ddaebfddc.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 1,
+      "speaker": "",
+      "text": "sentence_breath",
+      "duration_s": 0.4,
+      "start_s": 176.9,
+      "end_s": 177.3,
+      "wav_path": ""
+    },
+    {
+      "kind": "SPEECH",
+      "act": 3,
+      "speaker": "VOIX OFF",
+      "text": "Mais il ne pouvait pas savoir que la perfection elle-même peut être frustrée. Les cinquante et un zéros, eux, sont réels.",
+      "v1_index": 74,
+      "duration_s": 11.29,
+      "start_s": 177.3,
+      "end_s": 188.59,
+      "wav_path": "audio/chunks/s48_074_VOIX_OFF_3822c98b9053.wav"
+    },
+    {
+      "kind": "PAUSE",
+      "act": 3,
+      "speaker": "",
+      "text": "outro_tail",
+      "duration_s": 3.2,
+      "start_s": 188.59,
+      "end_s": 191.79,
+      "wav_path": ""
+    }
+  ]
+}

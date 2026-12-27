@@ -1,0 +1,88 @@
+{
+  "project": "Socrate_Kallias_v2_3min",
+  "version": "2.0",
+  "staging_180_deg": {
+    "axis": "Socrate sits screen-left by the stone fountain facing screen-right; Kallias sits screen-right on the limestone ledge facing screen-left.",
+    "key_light": "Warm late-afternoon Mediterranean golden sunlight angled from upper screen-left.",
+    "language": "fr"
+  },
+  "cast": [
+    {
+      "handle": "@Socrate",
+      "name": "Socrate",
+      "role": "Elderly Athenian philosopher",
+      "screen_side": "left",
+      "looks_toward": "right",
+      "portrait_ref": "assets/cast/Socrate_ref.jpeg",
+      "voice_id": "voice_46ae2rh3tyv2",
+      "contrastive_lock": "Elderly 5th-century BC Athenian philosopher in his late sixties, weathered kind face, short curly grey beard, thinning grey hair, calm observant eyes with gentle humor, plain unbleached off-white rough-woven linen himation with no prints or logos, seated screen-left beside the marble fountain."
+    },
+    {
+      "handle": "@Kallias",
+      "name": "Kallias",
+      "role": "Young Athenian scholar",
+      "screen_side": "right",
+      "looks_toward": "left",
+      "portrait_ref": "assets/cast/Kallias_ref.jpeg",
+      "voice_id": "voice_uawemh1ki0di",
+      "contrastive_lock": "Young Athenian scholar in his early twenties, Mediterranean olive skin, dark wavy hair, neat light stubble, earnest thoughtful brown eyes, plain warm ochre-terracotta woven linen chiton with no patterns or logos, seated screen-right on the sunlit limestone ledge."
+    }
+  ],
+  "environments": [
+    {
+      "handle": "@AthenianCourtyard",
+      "anchor_plate": "assets/environments/AthenianCourtyard_wide.jpeg",
+      "variants": [
+        "assets/environments/Courtyard_TwoApproach.jpeg",
+        "assets/environments/AthenianCourtyard_TwoShot.jpeg"
+      ],
+      "geometry_lock": "Sun-drenched 5th-century BC Athenian limestone courtyard; left to right: fluted Doric marble portico columns, carved stone fountain basin with clear trickling water, gnarled olive tree casting dappled shade over warm flagstones, terracotta roofs under golden Mediterranean sky."
+    },
+    {
+      "handle": "@CourtyardFountainClose",
+      "anchor_plate": "assets/environments/CourtyardFountainClose.jpeg"
+    },
+    {
+      "handle": "@WeaversWorkshop",
+      "anchor_plate": "assets/environments/WeaversWorkshop.jpeg"
+    },
+    {
+      "handle": "@BronzeSmithy",
+      "anchor_plate": "assets/environments/BronzeSmithy.jpeg"
+    },
+    {
+      "handle": "@LeechGallery",
+      "anchor_plate": "assets/environments/LeechGallery.jpeg"
+    },
+    {
+      "handle": "@LeanStudy",
+      "anchor_plate": "assets/environments/LeanStudy.jpeg"
+    },
+    {
+      "handle": "@TempleSteps",
+      "anchor_plate": "assets/environments/TempleSteps.jpeg"
+    }
+  ],
+  "props": [
+    {
+      "handle": "@PapyrusOpen",
+      "anchor_plate": "assets/props/PapyrusOpen.jpeg"
+    },
+    {
+      "handle": "@Tapestry24Fold",
+      "anchor_plate": "assets/props/Tapestry24Fold.jpeg"
+    },
+    {
+      "handle": "@AncientLyre",
+      "anchor_plate": "assets/props/AncientLyre.jpeg"
+    },
+    {
+      "handle": "@PlatoPolyhedra",
+      "anchor_plate": "assets/props/Plato_Polyhedra_Marble.jpeg"
+    },
+    {
+      "handle": "@PapyrusSunset",
+      "anchor_plate": "assets/props/PapyrusSunset.jpeg"
+    }
+  ]
+}

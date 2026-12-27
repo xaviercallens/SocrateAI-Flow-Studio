@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon Studio Ciné · Mode Enfant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{
+  --bg:#0e1330; --bg2:#171f4a; --bg3:#222c63; --line:#36458c;
+  --text:#f8f9ff; --dim:#b8c4f4;
+  --cyan:#2ee6ff; --gold:#ffd147; --coral:#ff6b57; --mint:#4ef0a8; --pink:#ff75c3; --purple:#a076ff;
+  --display:"Fredoka",system-ui,sans-serif;
+  --body:"Nunito",system-ui,sans-serif;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--text);font:600 17px/1.45 var(--body)}
+body{
+  min-height:100vh;padding:0 16px 64px;
+  background:
+    radial-gradient(900px 480px at 10% -5%,rgba(46,230,255,.18),transparent 62%),
+    radial-gradient(850px 520px at 95% 5%,rgba(255,117,195,.16),transparent 58%),
+    radial-gradient(700px 420px at 50% 100%,rgba(255,209,71,.12),transparent 60%),
+    var(--bg);
+}
+.wrap{max-width:1240px;margin:0 auto}
+header{
+  display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;
+  padding:16px 0 12px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;
+  background:linear-gradient(135deg,var(--gold),var(--coral));box-shadow:0 8px 24px rgba(255,107,87,.35);
+}
+h1{font:700 clamp(28px,6vw,40px)/1.05 var(--display);letter-spacing:.01em}
+h1 span{color:var(--gold)}
+.subtitle{font:700 14px var(--body);color:var(--cyan)}
+.topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;
+  border:2px solid var(--line);background:rgba(23,31,74,.92);font:800 14px var(--body);color:var(--text);
+}
+.pill.budget{border-color:rgba(255,209,71,.5);color:var(--gold)}
+.pill.budget.full{border-color:rgba(255,107,87,.8);color:#ffd2ca}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--dim)}
+.dot.ready{background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.dot.rolling{background:var(--gold);box-shadow:0 0 14px var(--gold);animation:pulse 1s ease-in-out infinite}
+.dot.down{background:var(--coral)}
+@keyframes pulse{50%{transform:scale(1.3);opacity:.6}}
+.parent-btn{
+  cursor:pointer;border:2px solid rgba(160,118,255,.65);background:rgba(160,118,255,.15);
+  color:#e9dfff;padding:8px 14px;border-radius:99px;font:800 14px var(--body);transition:.15s;
+}
+.parent-btn:hover{background:rgba(160,118,255,.3)}
+
+.steps{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 18px;
+}
+@media(max-width:680px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:76px;padding:10px 12px;border-radius:18px;border:3px solid var(--line);
+  background:var(--bg2);color:var(--dim);cursor:pointer;transition:.18s transform,.18s border-color,.18s background;
+  font:700 19px/1.15 var(--display);
+}
+.step-btn small{font:800 12px var(--body);opacity:.9;color:var(--mint)}
+.step-btn.paid small{color:var(--gold)}
+.step-btn:hover{transform:translateY(-2px);border-color:var(--cyan);color:var(--text)}
+.step-btn.on{
+  background:linear-gradient(145deg,#253378,#1b2458);
+  border-color:var(--cyan);color:var(--text);
+  box-shadow:0 10px 26px rgba(46,230,255,.22);
+}
+
+.cols{display:grid;gap:20px}
+@media(min-width:1020px){
+  .cols{grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr);align-items:start}
+  .side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;padding-right:4px}
+}
+.panel{display:none}
+.panel.on{display:block;animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+
+.card{
+  background:var(--bg2);border:2px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px;
+  box-shadow:0 10px 30px rgba(4,8,28,.35);
+}
+.free-banner{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;margin-bottom:14px;
+  background:linear-gradient(90deg,rgba(78,240,168,.18),rgba(46,230,255,.15));
+  border:2px solid rgba(78,240,168,.55);color:var(--mint);font:800 16px var(--body);
+}
+.warn-banner{
+  padding:12px 16px;border-radius:14px;margin:12px 0;
+  background:rgba(255,107,87,.16);border:2px solid rgba(255,107,87,.65);color:#ffd8d2;font:800 15px var(--body);
+}
+h2{font:700 26px/1.1 var(--display);margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h3{font:700 19px/1.2 var(--display);margin:14px 0 8px;color:var(--gold)}
+.lede{color:var(--dim);font-size:16px;margin-bottom:14px}
+label.f{display:block;font:800 15px var(--body);color:var(--cyan);margin:14px 0 6px}
+label.f:first-child{margin-top:0}
+input[type=text],input[type=number],select,textarea{
+  width:100%;font:700 17px var(--body);color:var(--text);background:var(--bg);
+  border:2px solid var(--line);border-radius:14px;padding:12px 14px;outline:none;transition:.15s;
+}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(46,230,255,.2)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  cursor:pointer;border:2px solid var(--line);background:var(--bg);color:var(--text);
+  border-radius:14px;padding:9px 13px;font:800 15px var(--body);transition:.14s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.chip:hover{border-color:var(--gold);transform:translateY(-1px)}
+.chip.on{background:var(--gold);color:#14172b;border-color:var(--gold)}
+.chip.alt.on{background:var(--cyan);color:#0b122b;border-color:var(--cyan)}
+
+.starters{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:8px}
+.starter{
+  cursor:pointer;border:2px solid var(--line);background:var(--bg);color:var(--text);
+  border-radius:16px;padding:12px 8px;text-align:center;transition:.14s;font:800 14px var(--body);
+}
+.starter .emo{display:block;font-size:32px;margin-bottom:4px}
+.starter:hover{border-color:var(--pink);transform:translateY(-2px);background:var(--bg3)}
+
+.cam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px}
+.cam-card{
+  cursor:pointer;border:2px solid var(--line);background:var(--bg);color:var(--text);
+  border-radius:14px;padding:10px 8px;text-align:center;font:800 14px var(--body);transition:.14s;
+}
+.cam-card .emo{display:block;font-size:24px;margin-bottom:2px}
+.cam-card:hover{border-color:var(--cyan)}
+.cam-card.on{background:var(--cyan);color:#0a1026;border-color:var(--cyan)}
+
+.btn{
+  cursor:pointer;border:0;border-radius:16px;min-height:52px;padding:0 22px;
+  font:700 20px var(--display);letter-spacing:.02em;color:#11152a;
+  background:linear-gradient(135deg,var(--gold),var(--coral));
+  box-shadow:0 8px 22px rgba(255,107,87,.32);transition:.15s;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn.free{background:linear-gradient(135deg,var(--mint),var(--cyan));box-shadow:0 8px 22px rgba(46,230,255,.28)}
+.btn.ghost{background:var(--bg3);color:var(--text);border:2px solid var(--line);box-shadow:none;min-height:42px;font-size:16px;padding:0 14px}
+.btn.small{min-height:38px;font-size:15px;padding:0 12px;border-radius:12px}
+.btn.big{width:100%;min-height:60px;font-size:23px;margin-top:14px}
+
+.hero-pin{
+  display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;
+  background:rgba(46,230,255,.12);border:2px solid rgba(46,230,255,.5);margin:8px 0;
+}
+.hero-pin img{width:48px;height:48px;object-fit:cover;border-radius:12px;background:#fff}
+.hero-pin .grow{flex:1;min-width:0}
+
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:10px}
+.mcard{
+  background:var(--bg);border:2px solid var(--line);border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;transition:.14s;
+}
+.mcard.picked{border-color:var(--mint);box-shadow:0 0 0 2px var(--mint)}
+.mcard img,.mcard video{width:100%;aspect-ratio:16/10;object-fit:cover;background:#000;display:block;cursor:pointer}
+.mcard .body{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mcard b{font:800 14px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.dur-row{display:flex;gap:8px;flex-wrap:wrap}
+.dur-row button{
+  flex:1;min-width:74px;min-height:46px;border-radius:14px;border:2px solid var(--line);
+  background:var(--bg);color:var(--text);font:800 17px var(--body);cursor:pointer;
+}
+.dur-row button.on{background:var(--gold);color:#14172b;border-color:var(--gold)}
+.dur-row button:disabled{opacity:.35;cursor:not-allowed}
+
+.timeline{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.trow{
+  display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);
+  border-radius:14px;padding:8px 10px;
+}
+.trow .num{
+  width:32px;height:32px;border-radius:10px;background:var(--gold);color:#14172b;
+  display:grid;place-items:center;font:700 17px var(--display);flex:none;
+}
+.trow .name{flex:1;min-width:0;font:800 15px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trow button{
+  width:34px;height:34px;border-radius:10px;border:2px solid var(--line);background:var(--bg3);
+  color:var(--text);font:800 16px var(--body);cursor:pointer;
+}
+.trow button.rm{border-color:rgba(255,107,87,.6);color:#ffd2ca}
+
+.job{padding:12px 0;border-top:2px solid var(--line)}
+.job:first-child{border-top:0;padding-top:0}
+.job-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.badge{padding:3px 10px;border-radius:99px;font:800 12px var(--body);background:var(--bg3);color:var(--dim)}
+.badge.running{background:var(--gold);color:#14172b}
+.badge.done{background:var(--mint);color:#0b2418}
+.badge.failed{background:var(--coral);color:#fff}
+.meter{height:10px;border-radius:99px;background:var(--bg);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .5s}
+.job img,.job video{width:100%;border-radius:14px;background:#000;margin-top:8px;max-height:260px;object-fit:contain}
+.empty{color:var(--dim);font-size:15px}
+.word-info{font:800 14px var(--body);margin-top:6px}
+.word-info.ok{color:var(--mint)}
+.word-info.warn{color:var(--gold)}
+
+.movie-box video{width:100%;border-radius:16px;background:#000;margin-top:12px}
+.side-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.side-gal figure{margin:0;border-radius:12px;overflow:hidden;border:2px solid var(--line);background:#000;cursor:pointer}
+.side-gal figure:hover{border-color:var(--cyan)}
+.side-gal img,.side-gal video{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+
+dialog{
+  margin:auto;width:min(540px,calc(100vw - 24px));max-height:90vh;overflow:auto;
+  background:var(--bg2);color:var(--text);border:3px solid var(--line);border-radius:22px;padding:20px;
+}
+dialog::backdrop{background:rgba(5,8,25,.78)}
+#viewer{width:min(900px,calc(100vw - 24px))}
+#viewerBody img,#viewerBody video{width:100%;max-height:70vh;object-fit:contain;border-radius:14px;background:#000;display:block}
+.parent-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:2px solid var(--line)}
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;
+  max-width:calc(100vw - 28px);padding:12px 20px;border-radius:16px;
+  background:var(--mint);color:#0b2418;font:800 16px var(--body);box-shadow:0 12px 32px rgba(0,0,0,.45);
+}
+.toast.bad{background:var(--coral);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.row.between{justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🎬</div>
+      <div>
+        <h1>Mon Studio <span>Ciné</span></h1>
+        <div class="subtitle">Crée ton héros, tes images et ton vrai film !</div>
+      </div>
+    </div>
+    <div class="topbar">
+      <span class="pill" id="kStatus"><i class="dot"></i>Connexion…</span>
+      <span class="pill budget" id="kBudget">🎟️ 0 / 40</span>
+      <button type="button" class="parent-btn" id="parentBtn">🔒 Coin Parents</button>
+    </div>
+  </header>
+
+  <div id="kHint"></div>
+
+  <nav class="steps" id="steps">
+    <button type="button" class="step-btn on" data-step="hero">
+      <span>1. 🦸 Mon Héros</span>
+      <small>GRATUIT ✨</small>
+    </button>
+    <button type="button" class="step-btn" data-step="images">
+      <span>2. 🎨 Mes Images</span>
+      <small>GRATUIT à l'infini !</small>
+    </button>
+    <button type="button" class="step-btn paid" data-step="video">
+      <span>3. 🎬 Ma Vidéo</span>
+      <small id="stepVidCost">~4–8 crédits</small>
+    </button>
+    <button type="button" class="step-btn" data-step="movie">
+      <span>4. 🍿 Mon Film !</span>
+      <small>GRATUIT ✨</small>
+    </button>
+  </nav>
+
+  <div class="cols">
+    <main>
+      <!-- STEP 1: HERO -->
+      <section class="panel on" data-panel="hero">
+        <div class="card">
+          <div class="free-banner">✨ Étape 1 · 100 % GRATUIT — Invente ton héros une seule fois !</div>
+          <h2>🦸 Crée ton héros</h2>
+          <p class="lede">Choisis une idée rigolote en dessous ou invente ton propre personnage. Tu pourras ensuite l'utiliser dans toutes tes images et tes vidéos !</p>
+
+          <label class="f">Idées de héros (clique pour remplir automatiquement)</label>
+          <div class="starters" id="heroStarters"></div>
+
+          <label class="f" for="hName">Prénom de ton héros</label>
+          <input type="text" id="hName" placeholder="Ex : Bot-X, Draco, Léo…">
+
+          <label class="f" for="hLook">À quoi ressemble ton héros ?</label>
+          <textarea id="hLook" placeholder="Décris ses couleurs, ses vêtements, ses accessoires… (ex : un petit robot bleu brillant avec des yeux jaunes rigolos et un sac à dos fusée)"></textarea>
+
+          <label class="f">Style de ton film</label>
+          <div class="chips" id="hStyles"></div>
+
+          <button type="button" class="btn free big" id="hCreate">✨ Créer mon héros ! (GRATUIT)</button>
+          <p class="empty" id="hInfo" style="margin-top:10px"></p>
+        </div>
+
+        <div class="card">
+          <div class="row between" style="margin-top:0">
+            <h2 style="margin:0">🌟 Mes Héros</h2>
+            <button type="button" class="btn ghost small" id="hReload">🔄 Actualiser</button>
+          </div>
+          <p class="lede" style="margin-top:6px">Clique sur <b>Utiliser ce héros</b> pour le mettre dans tes images et vidéos !</p>
+          <div class="grid-cards" id="hGrid"><p class="empty">Aucun héros pour l'instant — crée ton premier juste au-dessus !</p></div>
+        </div>
+      </section>
+
+      <!-- STEP 2: IMAGES -->
+      <section class="panel" data-panel="images">
+        <div class="card">
+          <div class="free-banner">🎨 100 % GRATUIT — Crée toutes les images que tu veux sans dépenser de crédits !</div>
+          <h2>🖼️ Dessine une scène</h2>
+          <p class="lede">Fais des images super cool pour préparer ton histoire. Ensuite, clique sur <b>Animer cette image !</b> pour lui donner vie en vidéo.</p>
+
+          <div id="imgHeroBox"></div>
+
+          <label class="f">Style graphique</label>
+          <div class="chips" id="iStyles"></div>
+
+          <label class="f">Décor (facultatif)</label>
+          <div class="chips" id="iWorlds"></div>
+
+          <label class="f" for="iPrompt">Raconte ta scène</label>
+          <textarea id="iPrompt" placeholder="Ex : Mon héros découvre une porte secrète lumineuse sous une cascade d'étoiles…"></textarea>
+          <div class="row">
+            <button type="button" class="btn ghost small" id="iRandom">🎲 Idée au hasard !</button>
+            <div class="chips" id="iAspect">
+              <button type="button" class="chip alt on" data-aspect="16:9">📺 Paysage (16:9)</button>
+              <button type="button" class="chip alt" data-aspect="9:16">📱 Vertical (9:16)</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn free big" id="iCreate">🎨 Dessiner mon image ! (GRATUIT)</button>
+        </div>
+
+        <div class="card">
+          <div class="row between" style="margin-top:0">
+            <h2 style="margin:0">🖼️ Mes Images créées</h2>
+            <button type="button" class="btn ghost small" id="iReload">🔄 Actualiser</button>
+          </div>
+          <div class="grid-cards" id="iGrid"><p class="empty">Tes dessins apparaîtront ici dès qu'ils seront prêts !</p></div>
+        </div>
+      </section>
+
+      <!-- STEP 3: VIDEO -->
+      <section class="panel" data-panel="video">
+        <div class="card">
+          <h2>🎬 Tourne ta vidéo !</h2>
+          <p class="lede">Anime une image que tu as dessinée ou imagine directement l'action. On peut même faire parler ton héros en français !</p>
+
+          <label class="f">Image de départ (recommandé !)</label>
+          <div id="vStartBox"></div>
+
+          <div id="vHeroBox"></div>
+
+          <label class="f" for="vAction">Que fait ton héros / Que se passe-t-il ?</label>
+          <textarea id="vAction" placeholder="Ex : Il sourit, saute par-dessus le ruisseau et lève les bras vers le ciel…"></textarea>
+          <div class="chips" id="vBoosters" style="margin-top:8px"></div>
+
+          <label class="f" for="vLine">Optionnel : Une phrase qu'il dit à voix haute (en français)</label>
+          <input type="text" id="vLine" placeholder="Ex : En avant pour l'aventure !">
+          <div class="word-info ok" id="vWordInfo"></div>
+
+          <label class="f">Effet de caméra</label>
+          <div class="cam-grid" id="vCams"></div>
+
+          <label class="f">Durée du clip</label>
+          <div class="dur-row" id="vDurs"></div>
+
+          <div id="vGuardMsg"></div>
+          <button type="button" class="btn big" id="vCreate">🎬 ACTION ! Filmer ma vidéo</button>
+        </div>
+
+        <div class="card">
+          <h2>🎞️ Mes clips vidéo</h2>
+          <div class="grid-cards" id="vGrid"><p class="empty">Tes vidéos tournées apparaîtront ici.</p></div>
+        </div>
+      </section>
+
+      <!-- STEP 4: MOVIE -->
+      <section class="panel" data-panel="movie">
+        <div class="card">
+          <div class="free-banner">🍿 100 % GRATUIT — Colle tes clips ensemble pour faire un vrai film !</div>
+          <h2>🎬 Assemble mon film !</h2>
+          <p class="lede">Choisis tes clips vidéo ci-dessous pour les mettre bout à bout dans l'ordre que tu veux.</p>
+
+          <h3>1. Choisis tes clips</h3>
+          <div class="grid-cards" id="mPool"><p class="empty">Crée d'abord au moins 1 clip vidéo à l'étape 3 !</p></div>
+
+          <h3>2. Ordre de mon film</h3>
+          <div class="timeline" id="mTimeline"><p class="empty">Aucun clip ajouté pour le moment.</p></div>
+
+          <label class="f" for="mEndCard">Titre de fin (facultatif)</label>
+          <input type="text" id="mEndCard" placeholder="Ex : Un film super génial — FIN !">
+
+          <h3>3. Voix du narrateur (facultatif &amp; gratuit)</h3>
+          <p class="empty">Écris une phrase à raconter par-dessus ton film (si tu veux) :</p>
+          <textarea id="mVoiceText" style="min-height:70px;margin-top:6px" placeholder="Ex : Il était une fois un petit robot qui rêvait d'explorer Mars…"></textarea>
+          <div class="row">
+            <button type="button" class="btn ghost small" id="mRecVoice">🎙️ Enregistrer ma voix off</button>
+            <span class="empty" id="mVoiceStatus"></span>
+          </div>
+
+          <button type="button" class="btn free big" id="mBuild">🍿 Créer mon film complet ! (GRATUIT)</button>
+          <div id="mResult" class="movie-box"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="side">
+      <div class="card">
+        <h2 style="font-size:22px">📡 En direct du studio</h2>
+        <div id="kJobs"><p class="empty">Aucune création en cours. Lance une image gratuite pour commencer !</p></div>
+      </div>
+      <div class="card">
+        <div class="row between" style="margin-top:0">
+          <h2 style="font-size:22px;margin:0">📁 Mes créations</h2>
+          <span class="empty" id="kFolderBadge">Film_Junior</span>
+        </div>
+        <div class="side-gal" id="kSideGal"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- PICK IMAGE FOR STEP 3 -->
+<dialog id="imgPickDlg">
+  <h2>🖼️ Choisis une image</h2>
+  <p class="lede">Clique sur le dessin que tu veux animer en vidéo !</p>
+  <div class="grid-cards" id="imgPickGrid"></div>
+  <div class="row"><button type="button" class="btn ghost" onclick="imgPickDlg.close()">Fermer</button></div>
+</dialog>
+
+<!-- VIEWER (NO DELETE BUTTON!) -->
+<dialog id="viewer">
+  <div class="row between" style="margin-top:0;margin-bottom:10px">
+    <b id="viewerTitle" style="font:700 18px var(--display)">Aperçu</b>
+    <button type="button" class="btn ghost small" onclick="viewer.close()">Fermer</button>
+  </div>
+  <div id="viewerBody"></div>
+</dialog>
+
+<!-- PARENT GATE -->
+<dialog id="parentDlg">
+  <h2>🔒 Coin Parents</h2>
+  <div id="parentLock">
+    <p class="lede">Petite vérification pour ouvrir les réglages parents :</p>
+    <p style="font:700 26px var(--display);color:var(--gold);margin:10px 0" id="mathQ"></p>
+    <input type="number" id="mathAns" placeholder="Réponse">
+    <p class="empty" id="mathErr" style="color:var(--coral);margin-top:8px"></p>
+    <div class="row">
+      <button type="button" class="btn" id="mathOk">Déverrouiller</button>
+      <button type="button" class="btn ghost" onclick="parentDlg.close()">Annuler</button>
+    </div>
+  </div>
+  <div id="parentPanel" hidden>
+    <label class="f" for="pFolder">Dossier projet Enfant</label>
+    <input type="text" id="pFolder">
+
+    <label class="f" for="pMaxClip">Plafond max de crédits par vidéo (4 à 40)</label>
+    <input type="number" id="pMaxClip" min="4" max="40">
+
+    <label class="f" for="pDaily">Budget quotidien Enfant (0 = images gratuites uniquement, max 200)</label>
+    <input type="number" id="pDaily" min="0" max="200">
+
+    <label class="f" for="pPreset">Qualité vidéo Enfant</label>
+    <select id="pPreset">
+      <option value="eco">Éco 360p → 1080p gratuit (4–8 crédits/clip — Recommandé)</option>
+      <option value="lite">Veo 3.1 Lite (~10 crédits / 8s)</option>
+      <option value="hd">HD 720p → 1080p (12–24 crédits/clip)</option>
+    </select>
+
+    <div class="row">
+      <button type="button" class="btn free small" id="pSave">Enregistrer</button>
+      <button type="button" class="btn ghost small" id="pResetDay">Remettre le compteur du jour à 0</button>
+      <button type="button" class="btn ghost small" onclick="parentDlg.close()">Fermer</button>
+    </div>
+
+    <div class="parent-links">
+      <a class="btn ghost small" href="/fr">🇫🇷 Flow Studio Pro FR</a>
+      <a class="btn ghost small" href="/en">🇬🇧 Flow Studio Pro EN</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const TOKEN = "__FLOW_TOKEN__";
+const LIVE = location.protocol.startsWith("http") && TOKEN !== "__FLOW_" + "TOKEN__";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const media = (path) => `/media?token=${TOKEN}&path=${encodeURIComponent(path)}`;
+const toast = (msg, bad = false) => {
+  const t = Object.assign(document.createElement("div"), { className: "toast" + (bad ? " bad" : ""), textContent: msg });
+  document.body.append(t);
+  setTimeout(() => t.remove(), bad ? 6000 : 3200);
+};
+const api = async (method, body = {}) => {
+  if (!LIVE) throw new Error("Le studio n'est pas encore connecté.");
+  const res = await fetch(`/api/${method}`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-flow-token": TOKEN },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+};
+
+/* ---------- constants ---------- */
+const STYLES = [
+  { id: "pixar", label: "🎬 Film 3D Pixar", desc: "3D animated family movie style, expressive eyes, soft cinematic lighting, Pixar-inspired stylized textures" },
+  { id: "lego", label: "🧱 Briques LEGO", desc: "Toy brick stop-motion animation style, glossy interlocking plastic bricks, miniature studio tilt-shift lighting" },
+  { id: "anime", label: "⚡ Manga / Anime", desc: "Vibrant Japanese anime feature film style, crisp cel shading, expressive dynamic lines, sunlit painted backgrounds" },
+  { id: "comic", label: "🦸 Comics / BD", desc: "Colorful graphic novel comic book style, bold clean ink outlines, vibrant heroic palette, energetic framing" },
+  { id: "real", label: "🌍 Film Réaliste", desc: "Photorealistic live-action family adventure movie, 35mm cinema lens, natural sunlight, realistic textures" },
+];
+const HERO_STARTERS = [
+  { emo: "🤖", name: "Bot-X", look: "A friendly small shiny blue robot with big glowing yellow round eyes, stubby articulated arms, and a white rocket backpack" },
+  { emo: "🐉", name: "Draco", look: "A cute brave emerald-green baby dragon with tiny golden horns, rounded wings, bright amber eyes, and a warm smile" },
+  { emo: "🧑‍🚀", name: "Léo", look: "A cheerful young astronaut wearing a clean white-and-orange space suit with a round clear helmet, big boots, and a star patch" },
+  { emo: "🥷", name: "Kaze", look: "A nimble stylized ninja hero wearing a dark navy tunic, bright red flowing scarf, soft headband, friendly determined eyes" },
+  { emo: "🦖", name: "Rexy", look: "A playful cheerful orange T-Rex dinosaur wearing a tiny blue explorer vest and a bright yellow scarf" },
+  { emo: "⚽", name: "Alex", look: "An energetic young soccer champion wearing a crisp red and white plain jersey, bright cleats, messy dark hair, huge grin" },
+  { emo: "🧙", name: "Milo", look: "A cheerful apprentice wizard wearing a deep purple starry cloak, oversized pointed hat, holding a glowing wooden wand" },
+  { emo: "🏎️", name: "Turbo", look: "A sleek cheerful red miniature race car character with expressive cartoon headlights as eyes and racing stripes" },
+];
+const WORLDS = [
+  { id: "", label: "🌈 Libre", en: "" },
+  { id: "mars", label: "🚀 Planète Mars", en: "on sunny red rocky Mars with distant ringed planets in a bright sky" },
+  { id: "volcano", label: "🌋 Volcan", en: "on a dramatic glowing volcano ridge with safe distant orange lava glow and drifting clouds" },
+  { id: "castle", label: "🏰 Château magique", en: "outside a grand fairy-tale stone castle with floating lanterns and banners" },
+  { id: "ocean", label: "🌊 Fond de l'océan", en: "underwater in a vibrant coral reef filled with glowing jellyfish and clear turquoise rays of sunlight" },
+  { id: "future", label: "🏙️ Ville du futur", en: "in a bright futuristic sky city with sleek floating monorails, green rooftop gardens, and glass towers" },
+  { id: "forest", label: "🌲 Forêt enchantée", en: "in a sunlit enchanted forest with giant mossy trees, glowing fireflies, and a sparkling stream" },
+  { id: "dino", label: "🦖 Île aux dinosaures", en: "on a lush tropical dinosaur island with giant ferns, waterfalls, and friendly dinosaurs far behind" },
+  { id: "stadium", label: "🏟️ Grand stade", en: "inside a sunny packed soccer stadium with green grass, bright sky, and joyful confetti banners" },
+];
+const RANDOM_IDEAS = [
+  "Mon héros trouve une carte au trésor brillante posée sur un rocher géant.",
+  "Mon héros surfe sur un nuage doré au-dessus d'une ville magique.",
+  "Mon héros ouvre un coffre mystérieux qui projette des étoiles multicolores.",
+  "Mon héros court avec un chiot robot super rapide dans un parc futuriste.",
+  "Mon héros répare un mini vaisseau spatial avec un gros sourire.",
+  "Mon héros traverse un pont suspendu lumineux au milieu d'une jungle.",
+  "Mon héros marque un but incroyable en retourné acrobatique !",
+  "Mon héros découvre un lac de cristal qui reflète deux lunes dans le ciel.",
+  "Mon héros fait décoller un jetpack qui laisse des bulles arc-en-ciel.",
+  "Mon héros construit une cabane secrète géante tout en haut d'un arbre.",
+];
+const ACTION_BOOSTERS = [
+  { label: "🏃 Court super vite", en: "runs forward super fast with joyful energy" },
+  { label: "🦘 Fait un bond géant", en: "takes a giant athletic leap forward into the air" },
+  { label: "✨ Pouvoir magique", en: "summons swirling bright golden sparkles around their hands" },
+  { label: "🚀 Décolle dans les airs", en: "lifts off smoothly into the sky leaving a soft glowing trail" },
+  { label: "🔍 Découvre un trésor", en: "leans in excitedly and discovers a glowing treasure chest" },
+  { label: "😂 Fait une blague", en: "laughs joyfully and waves playfully at the camera" },
+];
+const CAM_MOVES = [
+  { id: "static", emo: "📷", label: "Caméra fixe" },
+  { id: "orbit-360", emo: "🔄", label: "Tourne autour" },
+  { id: "fpv-flythrough", emo: "🚁", label: "Drone rapide" },
+  { id: "pull-back-reveal", emo: "🔭", label: "Recul géant" },
+  { id: "speed-ramp", emo: "⚡", label: "Ralenti stylé" },
+];
+const PRESETS = {
+  eco: { label: "Éco 360p", model: "Omni 1.2 Flash", resolution: "360p" },
+  lite: { label: "Veo 3.1 Lite", model: "Veo 3.1 - Lite", resolution: undefined },
+  hd: { label: "HD 720p", model: "Omni 1.2 Flash", resolution: "720p" },
+};
+const omniCost = (res, d) => (res === "360p" ? (d <= 10 ? d : 10 + 2 * (d - 10)) : d <= 10 ? 3 * d : 30 + 6 * (d - 10));
+
+/* ---------- state ---------- */
+const todayKey = () => new Date().toISOString().slice(0, 10);
+const DEFAULT_CFG = { project: "Film_Junior", maxPerClip: 15, dailyCap: 40, preset: "eco" };
+const parentCfg = Object.assign({}, DEFAULT_CFG, JSON.parse(localStorage.getItem("flow-kids-cfg-v1") || "{}"));
+const saveCfg = () => localStorage.setItem("flow-kids-cfg-v1", JSON.stringify(parentCfg));
+
+function loadBudget() {
+  const raw = JSON.parse(localStorage.getItem("flow-kids-budget-v1") || "{}");
+  if (raw.day !== todayKey()) return { day: todayKey(), spent: 0, counted: [] };
+  return { day: raw.day, spent: Number(raw.spent || 0), counted: Array.isArray(raw.counted) ? raw.counted : [] };
+}
+let budget = loadBudget();
+const saveBudget = () => localStorage.setItem("flow-kids-budget-v1", JSON.stringify(budget));
+
+const S = {
+  step: "hero",
+  style: "pixar",
+  world: "",
+  aspect: "16:9",
+  hero: null,
+  startFrame: null,
+  cam: "static",
+  dur: 6,
+  boosters: [],
+  movieClips: [],
+  voiceover: null,
+};
+let CAST = [], FILES = [], VOICES = { kokoro: [], gemini: [] }, lastIdea = -1, pollTimer = null;
+let mathExpected = 0;
+
+/* ---------- helpers ---------- */
+function videoEstimate() {
+  const p = PRESETS[parentCfg.preset] ?? PRESETS.eco;
+  if (p.model === "Veo 3.1 - Lite") return 10;
+  return omniCost(p.resolution, S.dur);
+}
+function styleDesc(id) {
+  return (STYLES.find((x) => x.id === id) ?? STYLES[0]).desc;
+}
+function worldDesc(id) {
+  return (WORLDS.find((x) => x.id === id) ?? WORLDS[0]).en;
+}
+function buildKidPrompt({ text, world = "", dialogue = "", boosters = [], isHero = false }) {
+  const parts = [];
+  parts.push(styleDesc(S.style) + ".");
+  if (world) parts.push(`Setting: ${world}.`);
+  if (text) parts.push(text.trim().replace(/\.?$/, "."));
+  if (boosters.length) {
+    const phrases = boosters.map((b) => ACTION_BOOSTERS.find((x) => x.label === b)?.en).filter(Boolean);
+    if (phrases.length) parts.push(`Action: ${phrases.join(", ")}.`);
+  }
+  if (dialogue.trim()) {
+    parts.push(`The character speaks clearly in French: "${dialogue.trim().replace(/"/g, "'")}".`);
+  }
+  if (isHero) {
+    parts.push("Clean plain light studio background, full friendly character portrait centered, no text.");
+  } else {
+    parts.push("Family-friendly, bright expressive lighting, smooth coherent motion, sharp detail, no scary or violent content, no text on screen.");
+  }
+  return parts.join(" ");
+}
+function renderBudget() {
+  budget = loadBudget();
+  const full = budget.spent >= parentCfg.dailyCap;
+  $("#kBudget").textContent = `🎟️ Crédits aujourd'hui : ${budget.spent} / ${parentCfg.dailyCap}`;
+  $("#kBudget").classList.toggle("full", full);
+  $("#kFolderBadge").textContent = parentCfg.project;
+  const est = videoEstimate();
+  $("#stepVidCost").textContent = `~${est} crédits`;
+  updateVideoGuard();
+}
+function countWords(t) {
+  return t.trim().split(/\s+/).filter(Boolean).length;
+}
+function updateVideoGuard() {
+  const p = PRESETS[parentCfg.preset] ?? PRESETS.eco;
+  const isVeo = p.model === "Veo 3.1 - Lite";
+  const durEff = isVeo ? 8 : S.dur;
+  const line = $("#vLine").value.trim();
+  const w = countWords(line);
+  if (!w) {
+    $("#vWordInfo").textContent = "";
+  } else {
+    const ratio = w / durEff;
+    if (ratio <= 2.5) {
+      $("#vWordInfo").className = "word-info ok";
+      $("#vWordInfo").textContent = `✅ Super ! ${w} mot(s) — parfait pour ${durEff}s.`;
+    } else {
+      $("#vWordInfo").className = "word-info warn";
+      $("#vWordInfo").textContent = `⚠️ ${w} mots : c'est un peu long pour ${durEff}s, raccourcis un peu pour qu'il ne soit pas coupé !`;
+    }
+  }
+  const est = videoEstimate();
+  const overClip = est > parentCfg.maxPerClip;
+  const overDay = budget.spent + est > parentCfg.dailyCap;
+  const btn = $("#vCreate");
+  const msg = $("#vGuardMsg");
+  if (parentCfg.dailyCap === 0 || overDay) {
+    msg.innerHTML = `<div class="warn-banner">🔒 Tu as atteint ton budget vidéo du jour (${budget.spent}/${parentCfg.dailyCap} crédits) ! Tu peux continuer à créer des <b>images 100 % GRATUITES</b> à l'étape 2 ou demander à Papa dans le Coin Parents.</div>`;
+    btn.disabled = true;
+    btn.textContent = `🔒 Budget du jour atteint`;
+  } else if (overClip) {
+    msg.innerHTML = `<div class="warn-banner">🔒 Cette vidéo coûte environ ${est} crédits, au-dessus du plafond de ${parentCfg.maxPerClip} crédits. Choisis une durée plus courte (4s ou 6s) !</div>`;
+    btn.disabled = true;
+    btn.textContent = `🎬 Réduis la durée (${est} > ${parentCfg.maxPerClip})`;
+  } else {
+    msg.innerHTML = "";
+    btn.disabled = false;
+    btn.textContent = `🎬 ACTION ! Filmer ma vidéo (~${est} crédits)`;
+  }
+}
+
+/* ---------- steps ---------- */
+function showStep(step) {
+  S.step = step;
+  $$("#steps button").forEach((b) => b.classList.toggle("on", b.dataset.step === step));
+  $$(".panel").forEach((p) => p.classList.toggle("on", p.dataset.panel === step));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  renderHeroPins();
+}
+$("#steps").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-step]");
+  if (b) showStep(b.dataset.step);
+});
+
+/* ---------- chips & controls ---------- */
+function renderStyleChips(hostId) {
+  $(hostId).innerHTML = STYLES.map((st) => `<button type="button" class="chip${S.style === st.id ? " on" : ""}" data-style="${st.id}">${st.label}</button>`).join("");
+}
+function renderControls() {
+  $("#heroStarters").innerHTML = HERO_STARTERS.map((h, i) => `<button type="button" class="starter" data-starter="${i}"><span class="emo">${h.emo}</span>${esc(h.name)}</button>`).join("");
+  renderStyleChips("#hStyles");
+  renderStyleChips("#iStyles");
+  $("#iWorlds").innerHTML = WORLDS.map((w) => `<button type="button" class="chip alt${S.world === w.id ? " on" : ""}" data-world="${w.id}">${w.label}</button>`).join("");
+  $("#vBoosters").innerHTML = ACTION_BOOSTERS.map((b) => `<button type="button" class="chip${S.boosters.includes(b.label) ? " on" : ""}" data-booster="${esc(b.label)}">${b.label}</button>`).join("");
+  $("#vCams").innerHTML = CAM_MOVES.map((c) => `<button type="button" class="cam-card${S.cam === c.id ? " on" : ""}" data-cam="${c.id}"><span class="emo">${c.emo}</span>${esc(c.label)}</button>`).join("");
+  const isVeo = (PRESETS[parentCfg.preset] ?? PRESETS.eco).model === "Veo 3.1 - Lite";
+  $("#vDurs").innerHTML = [4, 6, 8].map((d) => `<button type="button" data-dur="${d}" class="${S.dur === d ? "on" : ""}" ${isVeo ? "disabled" : ""}>${d}s</button>`).join("") + (isVeo ? `<span class="empty" style="align-self:center;margin-left:6px">8s fixe (Veo Lite)</span>` : "");
+  renderHeroPins();
+  renderStartBox();
+  renderBudget();
+}
+document.addEventListener("click", (e) => {
+  const st = e.target.closest("[data-style]");
+  if (st) { S.style = st.dataset.style; renderStyleChips("#hStyles"); renderStyleChips("#iStyles"); return; }
+  const w = e.target.closest("[data-world]");
+  if (w) { S.world = w.dataset.world; $$("#iWorlds .chip").forEach((x) => x.classList.toggle("on", x.dataset.world === S.world)); return; }
+  const a = e.target.closest("[data-aspect]");
+  if (a) { S.aspect = a.dataset.aspect; $$("#iAspect .chip").forEach((x) => x.classList.toggle("on", x.dataset.aspect === S.aspect)); return; }
+  const bo = e.target.closest("[data-booster]");
+  if (bo) {
+    const lbl = bo.dataset.booster;
+    const idx = S.boosters.indexOf(lbl);
+    idx >= 0 ? S.boosters.splice(idx, 1) : S.boosters.push(lbl);
+    bo.classList.toggle("on");
+    return;
+  }
+  const c = e.target.closest("[data-cam]");
+  if (c) { S.cam = c.dataset.cam; $$("#vCams .cam-card").forEach((x) => x.classList.toggle("on", x.dataset.cam === S.cam)); return; }
+  const d = e.target.closest("[data-dur]");
+  if (d && !d.disabled) { S.dur = +d.dataset.dur; $$("#vDurs button").forEach((x) => x.classList.toggle("on", +x.dataset.dur === S.dur)); renderBudget(); return; }
+  const sr = e.target.closest("[data-starter]");
+  if (sr) {
+    const h = HERO_STARTERS[+sr.dataset.starter];
+    $("#hName").value = h.name;
+    $("#hLook").value = h.look;
+    toast(`Super ! "${h.name}" est prêt — clique sur Créer mon héros !`);
+  }
+});
+
+function renderHeroPins() {
+  const htmlFor = (note) => S.hero
+    ? `<div class="hero-pin">${S.hero.portrait ? `<img src="${media(S.hero.portrait)}" alt="">` : `<span style="font-size:32px">🦸</span>`}<div class="grow"><b>Héros sélectionné : ${esc(S.hero.name)}</b><div class="empty">${note}</div></div><button type="button" class="btn ghost small" data-clear-hero>Retirer</button></div>`
+    : `<div class="row" style="margin-top:0"><span class="empty">Aucun héros sélectionné (facultatif).</span><button type="button" class="btn ghost small" data-goto-hero>🦸 Choisir un héros</button></div>`;
+  $("#imgHeroBox").innerHTML = htmlFor("Il apparaîtra automatiquement dans ton image !");
+  $("#vHeroBox").innerHTML = S.startFrame
+    ? `<div class="empty" style="margin:6px 0">ℹ️ Ton image de départ contient déjà ton héros ! (Pour utiliser un héros sans image de départ, retire l'image ci-dessus.)</div>`
+    : htmlFor("Ton héros apparaîtra automatiquement dans ta vidéo !");
+}
+document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-clear-hero]")) { S.hero = null; renderHeroPins(); }
+  if (e.target.closest("[data-goto-hero]")) showStep("hero");
+});
+
+function renderStartBox() {
+  const box = $("#vStartBox");
+  if (S.startFrame) {
+    box.innerHTML = `<div class="hero-pin" style="border-color:rgba(255,209,71,.65);background:rgba(255,209,71,.1)"><img src="${media(S.startFrame.path)}" alt="" style="width:92px;height:56px"><div class="grow"><b>${esc(S.startFrame.name)}</b><div class="empty">La vidéo commencera exactement sur cette image !</div></div><button type="button" class="btn ghost small" id="vClearStart">✕ Retirer</button></div>`;
+    $("#vClearStart").onclick = () => { S.startFrame = null; renderStartBox(); renderHeroPins(); };
+  } else {
+    box.innerHTML = `<div class="row" style="margin-top:0"><button type="button" class="btn ghost small" id="vPickStart">🖼️ Choisir une de mes images</button><span class="empty">ou laisse vide pour créer depuis zéro</span></div>`;
+    $("#vPickStart").onclick = openImgPicker;
+  }
+}
+
+/* ---------- step 1: heroes ---------- */
+async function loadCast() {
+  try {
+    const names = await api("characters");
+    const outs = await api("outputs").catch(() => ({ projects: [] }));
+    const castProj = outs.projects.find((p) => p.name === "_cast");
+    CAST = names.map((c) => ({
+      ...c,
+      portrait: castProj?.files.find((f) => f.name.toLowerCase().startsWith(c.name.toLowerCase().replace(/[^\w.-]+/g, "_").slice(0, 8)))?.path,
+    }));
+    renderCast();
+  } catch (err) {
+    $("#hGrid").innerHTML = `<p class="empty">${esc(err.message)}</p>`;
+  }
+}
+function renderCast() {
+  if (!CAST.length) {
+    $("#hGrid").innerHTML = `<p class="empty">Aucun héros encore — clique sur une idée juste au-dessus pour créer le premier !</p>`;
+    return;
+  }
+  $("#hGrid").innerHTML = CAST.map((c, idx) => {
+    const picked = S.hero?.name === c.name;
+    return `<div class="mcard${picked ? " picked" : ""}">
+      ${c.portrait ? `<img src="${media(c.portrait)}" alt="${esc(c.name)}" data-view="${esc(c.portrait)}" data-vtype="image" data-vtitle="${esc(c.name)}">` : `<div style="aspect-ratio:16/10;display:grid;place-items:center;font-size:48px;background:var(--bg3)">🦸</div>`}
+      <div class="body">
+        <b>${esc(c.name)}</b>
+        <button type="button" class="btn ${picked ? "free" : "ghost"} small" data-pick-hero="${idx}">${picked ? "✅ Sélectionné !" : "Utiliser ce héros"}</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+$("#hGrid").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-pick-hero]");
+  if (!b) return;
+  S.hero = CAST[+b.dataset.pickHero];
+  renderCast();
+  renderHeroPins();
+  toast(`Super ! ${S.hero.name} est prêt pour tes images et vidéos !`);
+});
+$("#hReload").onclick = loadCast;
+$("#hCreate").onclick = async () => {
+  const name = $("#hName").value.trim();
+  const look = $("#hLook").value.trim();
+  if (!name) return toast("Donne un prénom à ton héros !", true);
+  if (!look) return toast("Décris un peu à quoi ressemble ton héros !", true);
+  const btn = $("#hCreate");
+  btn.disabled = true;
+  btn.textContent = "✨ Flow dessine ton héros… (patiente ~30s)";
+  $("#hInfo").textContent = "C'est gratuit ! Flow prépare le portrait de ton héros…";
+  try {
+    const out = await api("character", {
+      name,
+      describe: buildKidPrompt({ text: look, isHero: true }),
+      aspect_ratio: "3:4",
+    });
+    S.hero = { name: out.name, portrait: out.portrait };
+    $("#hInfo").textContent = `Bravo ! ${out.name} est créé et prêt à jouer dans ton film !`;
+    $("#hName").value = "";
+    $("#hLook").value = "";
+    toast(`Bravo ! ${out.name} a rejoint le studio !`);
+    await loadCast();
+    renderHeroPins();
+  } catch (err) {
+    $("#hInfo").textContent = err.message;
+    toast(err.message, true);
+  }
+  btn.disabled = false;
+  btn.textContent = "✨ Créer mon héros ! (GRATUIT)";
+};
+
+/* ---------- step 2: images ---------- */
+$("#iRandom").onclick = () => {
+  let idx;
+  do { idx = Math.floor(Math.random() * RANDOM_IDEAS.length); } while (idx === lastIdea && RANDOM_IDEAS.length > 1);
+  lastIdea = idx;
+  $("#iPrompt").value = RANDOM_IDEAS[idx];
+};
+$("#iReload").onclick = loadOutputs;
+$("#iCreate").onclick = async () => {
+  const text = $("#iPrompt").value.trim();
+  if (!text) return toast("Raconte ta scène (ou clique sur Idée au hasard !)", true);
+  const btn = $("#iCreate");
+  btn.disabled = true;
+  try {
+    await api("generate", {
+      project: parentCfg.project,
+      max_credits: 0,
+      scenes: [{
+        type: "image",
+        aspect_ratio: S.aspect,
+        variants: 1,
+        max_credits: 0,
+        reference_images: S.hero ? [`asset:${S.hero.name}`] : undefined,
+        prompt: buildKidPrompt({ text, world: worldDesc(S.world) }),
+      }],
+    });
+    toast("C'est parti ! Ton image est en cours de dessin (GRATUIT).");
+    poll();
+  } catch (err) {
+    toast(err.message, true);
+  }
+  btn.disabled = false;
+};
+
+/* ---------- step 3: video ---------- */
+$("#vLine").addEventListener("input", updateVideoGuard);
+$("#vCreate").onclick = async () => {
+  const action = $("#vAction").value.trim();
+  const dialogue = $("#vLine").value.trim();
+  if (!action && !S.boosters.length && !dialogue) return toast("Dis ce que fait ton héros (ou choisis un bouton d'action !)", true);
+  renderBudget();
+  const est = videoEstimate();
+  if (est > parentCfg.maxPerClip || budget.spent + est > parentCfg.dailyCap) {
+    return toast("Budget vidéo atteint — demande à Papa ou fais des images gratuites !", true);
+  }
+  const preset = PRESETS[parentCfg.preset] ?? PRESETS.eco;
+  const scene = {
+    type: "video",
+    model: preset.model,
+    aspect_ratio: S.aspect,
+    variants: 1,
+    technique: S.cam,
+    download_quality: "upscaled",
+    max_credits: parentCfg.maxPerClip,
+    prompt: buildKidPrompt({ text: action, world: S.startFrame ? "" : worldDesc(S.world), dialogue, boosters: S.boosters }),
+  };
+  if (preset.model.startsWith("Omni")) {
+    scene.duration = S.dur;
+    scene.resolution = preset.resolution;
+  }
+  // Flow accepts first_frame OR reference_images, never both
+  if (S.startFrame) scene.first_frame = S.startFrame.path;
+  else if (S.hero) scene.reference_images = [`asset:${S.hero.name}`];
+
+  const btn = $("#vCreate");
+  btn.disabled = true;
+  try {
+    await api("generate", { project: parentCfg.project, max_credits: parentCfg.maxPerClip, scenes: [scene] });
+    toast("🎬 ACTION ! Ta vidéo tourne en ce moment — regarde à droite !");
+    poll();
+  } catch (err) {
+    toast(err.message, true);
+  }
+  updateVideoGuard();
+};
+
+function openImgPicker() {
+  const imgs = FILES.filter((f) => f.kind === "image");
+  $("#imgPickGrid").innerHTML = imgs.length
+    ? imgs.map((f, i) => `<div class="mcard"><img src="${media(f.path)}" alt=""><div class="body"><b>${esc(f.name)}</b><button type="button" class="btn free small" data-choose-start="${i}">Choisir</button></div></div>`).join("")
+    : `<p class="empty">Crée d'abord une image gratuite à l'étape 2 !</p>`;
+  imgPickDlg.showModal();
+}
+$("#imgPickGrid").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-choose-start]");
+  if (!b) return;
+  const imgs = FILES.filter((f) => f.kind === "image");
+  S.startFrame = imgs[+b.dataset.chooseStart];
+  imgPickDlg.close();
+  renderStartBox();
+  renderHeroPins();
+});
+
+/* ---------- step 4: movie ---------- */
+function renderMovie() {
+  const vids = FILES.filter((f) => f.kind === "video");
+  $("#mPool").innerHTML = vids.length
+    ? vids.map((v, i) => `<div class="mcard"><video muted playsinline preload="metadata" src="${media(v.path)}#t=0.1" data-view="${esc(v.path)}" data-vtype="video" data-vtitle="${esc(v.name)}"></video><div class="body"><b>${esc(v.name)}</b><button type="button" class="btn free small" data-add-clip="${i}">➕ Ajouter</button></div></div>`).join("")
+    : `<p class="empty">Aucun clip vidéo encore. Tourne un clip à l'étape 3 !</p>`;
+  $("#mTimeline").innerHTML = S.movieClips.length
+    ? S.movieClips.map((c, i) => `<div class="trow"><span class="num">${i + 1}</span><span class="name">${esc(c.name)}</span><button type="button" data-up="${i}" aria-label="Monter">↑</button><button type="button" data-dn="${i}" aria-label="Descendre">↓</button><button type="button" class="rm" data-rm="${i}" aria-label="Enlever">✕</button></div>`).join("")
+    : `<p class="empty">Aucun clip ajouté pour le moment. Clique sur ➕ Ajouter ci-dessus !</p>`;
+}
+$("#mPool").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-add-clip]");
+  if (!b) return;
+  const vids = FILES.filter((f) => f.kind === "video");
+  S.movieClips.push(vids[+b.dataset.addClip]);
+  renderMovie();
+  toast("Clip ajouté à ton film !");
+});
+$("#mTimeline").addEventListener("click", (e) => {
+  const up = e.target.closest("[data-up]"), dn = e.target.closest("[data-dn]"), rm = e.target.closest("[data-rm]");
+  if (up && +up.dataset.up > 0) { const i = +up.dataset.up; [S.movieClips[i - 1], S.movieClips[i]] = [S.movieClips[i], S.movieClips[i - 1]]; renderMovie(); }
+  if (dn && +dn.dataset.dn < S.movieClips.length - 1) { const i = +dn.dataset.dn; [S.movieClips[i + 1], S.movieClips[i]] = [S.movieClips[i], S.movieClips[i + 1]]; renderMovie(); }
+  if (rm) { S.movieClips.splice(+rm.dataset.rm, 1); renderMovie(); }
+});
+$("#mRecVoice").onclick = async () => {
+  const text = $("#mVoiceText").value.trim();
+  if (!text) return toast("Écris d'abord une phrase pour la voix off !", true);
+  const btn = $("#mRecVoice");
+  btn.disabled = true;
+  $("#mVoiceStatus").textContent = "Enregistrement gratuit en cours…";
+  try {
+    const useGemini = Boolean(VOICES.gemini_ready);
+    const out = await api("narrate", {
+      project: parentCfg.project,
+      text,
+      engine: useGemini ? "gemini" : "kokoro",
+      voice: useGemini ? "Aoede" : "ff_siwis",
+    });
+    S.voiceover = out.output;
+    $("#mVoiceStatus").textContent = `✅ Voix off prête (${out.duration.toFixed(1)}s) !`;
+    toast("Ta voix off est prête !");
+  } catch (err) {
+    // Fallback cleanly to default Kokoro voice if ff_siwis isn't available
+    try {
+      const out = await api("narrate", { project: parentCfg.project, text, engine: "kokoro" });
+      S.voiceover = out.output;
+      $("#mVoiceStatus").textContent = `✅ Voix off prête (${out.duration.toFixed(1)}s) !`;
+    } catch (e2) {
+      $("#mVoiceStatus").textContent = e2.message;
+      toast(e2.message, true);
+    }
+  }
+  btn.disabled = false;
+};
+$("#mBuild").onclick = async () => {
+  if (!S.movieClips.length) return toast("Ajoute d'abord au moins 1 clip vidéo !", true);
+  const btn = $("#mBuild");
+  btn.disabled = true;
+  btn.textContent = "🍿 Montage en cours…";
+  try {
+    const endText = $("#mEndCard").value.trim();
+    const out = await api("assemble", {
+      project: parentCfg.project,
+      clips: S.movieClips.map((c) => c.path),
+      voiceover: S.voiceover || undefined,
+      clip_volume: S.voiceover ? 0.35 : 1,
+      loudness: -14,
+      hold_last_frame: true,
+      end_card: endText ? { text: endText, seconds: 2.5 } : undefined,
+      output_name: "mon_film",
+    });
+    const url = `${media(out.output)}&t=${Date.now()}`;
+    $("#mResult").innerHTML = `<div class="free-banner" style="margin-top:14px">🎉 BRAVO ! Ton film est prêt (${out.duration.toFixed(1)}s) !</div>
+      <video controls playsinline src="${url}"></video>
+      <div class="row"><a class="btn" href="${url}" download="mon_film.mp4">💾 Télécharger mon film (.mp4)</a></div>`;
+    toast("🎉 Ton film complet est prêt !");
+    loadOutputs();
+  } catch (err) {
+    toast(err.message, true);
+  }
+  btn.disabled = false;
+  btn.textContent = "🍿 Créer mon film complet ! (GRATUIT)";
+};
+
+/* ---------- outputs & galleries ---------- */
+async function loadOutputs() {
+  try {
+    const data = await api("outputs");
+    const proj = data.projects.find((p) => p.name === parentCfg.project);
+    FILES = (proj?.files ?? []).filter((f) => f.kind === "image" || f.kind === "video");
+    const imgs = FILES.filter((f) => f.kind === "image");
+    const vids = FILES.filter((f) => f.kind === "video");
+
+    $("#iGrid").innerHTML = imgs.length
+      ? imgs.map((f, i) => `<div class="mcard"><img src="${media(f.path)}" alt="${esc(f.name)}" data-view="${esc(f.path)}" data-vtype="image" data-vtitle="${esc(f.name)}"><div class="body"><b>${esc(f.name)}</b><button type="button" class="btn small" data-anim="${i}">🎬 Animer cette image !</button></div></div>`).join("")
+      : `<p class="empty">Tes images dessinées apparaîtront ici !</p>`;
+
+    $("#vGrid").innerHTML = vids.length
+      ? vids.map((f, i) => `<div class="mcard"><video muted playsinline preload="metadata" src="${media(f.path)}#t=0.1" data-view="${esc(f.path)}" data-vtype="video" data-vtitle="${esc(f.name)}"></video><div class="body"><b>${esc(f.name)}</b><button type="button" class="btn free small" data-to-movie="${i}">➕ Ajouter à mon film !</button></div></div>`).join("")
+      : `<p class="empty">Tes vidéos tournées apparaîtront ici.</p>`;
+
+    $("#kSideGal").innerHTML = FILES.slice(0, 8).map((f) => `<figure data-view="${esc(f.path)}" data-vtype="${f.kind}" data-vtitle="${esc(f.name)}">${f.kind === "video" ? `<video muted playsinline preload="metadata" src="${media(f.path)}#t=0.1"></video>` : `<img loading="lazy" src="${media(f.path)}" alt="">`}</figure>`).join("") || `<p class="empty" style="grid-column:1/-1">Aucune création encore.</p>`;
+    renderMovie();
+  } catch {}
+}
+document.addEventListener("click", (e) => {
+  const an = e.target.closest("[data-anim]");
+  if (an) {
+    const imgs = FILES.filter((f) => f.kind === "image");
+    S.startFrame = imgs[+an.dataset.anim];
+    renderStartBox();
+    showStep("video");
+    toast("Image chargée ! Raconte ce que fait ton héros puis clique ACTION !");
+    return;
+  }
+  const tm = e.target.closest("[data-to-movie]");
+  if (tm) {
+    const vids = FILES.filter((f) => f.kind === "video");
+    S.movieClips.push(vids[+tm.dataset.toMovie]);
+    renderMovie();
+    showStep("movie");
+    toast("Clip ajouté à ton film !");
+    return;
+  }
+  const vw = e.target.closest("[data-view]");
+  if (vw) {
+    $("#viewerTitle").textContent = vw.dataset.vtitle || "Aperçu";
+    $("#viewerBody").innerHTML = vw.dataset.vtype === "video"
+      ? `<video controls autoplay playsinline src="${media(vw.dataset.view)}"></video>`
+      : `<img src="${media(vw.dataset.view)}" alt="">`;
+    viewer.showModal();
+  }
+});
+viewer.addEventListener("close", () => { $("#viewerBody").innerHTML = ""; });
+
+/* ---------- status & jobs ---------- */
+function renderStatus(st) {
+  const f = st.flow;
+  const active = st.jobs.some((j) => j.status === "running" || j.status === "queued");
+  const cls = !f.signedIn || !f.inProject ? "down" : active ? "rolling" : "ready";
+  const label = !f.signedIn ? "Connecte Flow" : !f.inProject ? "Ouvre le projet" : active ? "Ça tourne !" : "Studio prêt !";
+  $("#kStatus").innerHTML = `<i class="dot ${cls}"></i>${label}`;
+  $("#kHint").innerHTML = (!f.signedIn || !f.inProject) ? `<div class="warn-banner">⚠️ Demande à Papa d'ouvrir Google Flow dans Chrome pour démarrer le studio.</div>` : "";
+
+  // Count completed kid video credits against today's budget (once per job ID)
+  let changed = false;
+  for (const j of st.jobs) {
+    if (j.status === "done" && (j.credits ?? 0) > 0 && (j.project || "").endsWith(parentCfg.project.replace(/[^\w.-]+/g, "_")) && !budget.counted.includes(j.id)) {
+      budget.spent += j.credits;
+      budget.counted.push(j.id);
+      changed = true;
+    }
+  }
+  if (changed) { saveBudget(); renderBudget(); }
+
+  const myJobs = [...st.jobs].filter((j) => (j.project || "").endsWith(parentCfg.project.replace(/[^\w.-]+/g, "_"))).reverse().slice(0, 6);
+  const sig = JSON.stringify(myJobs.map((j) => [j.id, j.status, j.progress, j.files.length, j.credits]));
+  if (sig !== renderStatus.sig) {
+    if (renderStatus.sig) loadOutputs();
+    renderStatus.sig = sig;
+    $("#kJobs").innerHTML = myJobs.length
+      ? myJobs.map((j) => {
+          const stLabel = j.status === "running" ? "En cours…" : j.status === "queued" ? "En attente…" : j.status === "done" ? "Terminé !" : "Oups";
+          const pct = parseInt(j.progress) || 8;
+          return `<div class="job">
+            <div class="job-top"><b>${esc(j.scene)}</b><span class="badge ${j.status}">${stLabel}${j.progress ? " " + esc(j.progress) : ""}</span></div>
+            ${j.status === "running" ? `<div class="meter"><i style="width:${pct}%"></i></div>` : ""}
+            ${j.error ? `<p class="empty" style="color:var(--coral)">${esc(j.error)}</p>` : ""}
+            ${j.files.map((p) => /\.(mp4|webm|mov)$/i.test(p) ? `<video controls playsinline preload="metadata" src="${media(p)}"></video>` : `<img src="${media(p)}" alt="">`).join("")}
+          </div>`;
+        }).join("")
+      : `<p class="empty">Aucune création encore. Lance ton héros ou une image gratuite !</p>`;
+  }
+  return active;
+}
+async function poll() {
+  clearTimeout(pollTimer);
+  try {
+    const active = renderStatus(await api("status", { detailed: false }));
+    pollTimer = setTimeout(poll, active ? 3000 : 12000);
+  } catch {
+    $("#kStatus").innerHTML = `<i class="dot down"></i>Studio éteint`;
+    pollTimer = setTimeout(poll, 5000);
+  }
+}
+
+/* ---------- parent gate ---------- */
+$("#parentBtn").onclick = () => {
+  const a = 11 + Math.floor(Math.random() * 9);
+  const b = 4 + Math.floor(Math.random() * 6);
+  mathExpected = a * b;
+  $("#mathQ").textContent = `Combien font ${a} × ${b} ?`;
+  $("#mathAns").value = "";
+  $("#mathErr").textContent = "";
+  $("#parentLock").hidden = false;
+  $("#parentPanel").hidden = true;
+  parentDlg.showModal();
+  setTimeout(() => $("#mathAns").focus(), 50);
+};
+$("#mathOk").onclick = () => {
+  if (Number($("#mathAns").value) !== mathExpected) {
+    $("#mathErr").textContent = "Ce n'est pas tout à fait ça — demande à un parent !";
+    return;
+  }
+  $("#parentLock").hidden = true;
+  $("#parentPanel").hidden = false;
+  $("#pFolder").value = parentCfg.project;
+  $("#pMaxClip").value = parentCfg.maxPerClip;
+  $("#pDaily").value = parentCfg.dailyCap;
+  $("#pPreset").value = parentCfg.preset;
+};
+$("#mathAns").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#mathOk").click(); });
+$("#pSave").onclick = () => {
+  parentCfg.project = ($("#pFolder").value.trim().replace(/[^\w.-]+/g, "_") || "Film_Junior");
+  parentCfg.maxPerClip = Math.min(40, Math.max(4, Number($("#pMaxClip").value) || 15));
+  parentCfg.dailyCap = Math.min(200, Math.max(0, Number($("#pDaily").value) || 0));
+  parentCfg.preset = PRESETS[$("#pPreset").value] ? $("#pPreset").value : "eco";
+  saveCfg();
+  renderControls();
+  loadOutputs();
+  toast("Réglages parents enregistrés !");
+  parentDlg.close();
+};
+$("#pResetDay").onclick = () => {
+  budget = { day: todayKey(), spent: 0, counted: [] };
+  saveBudget();
+  renderBudget();
+  toast("Compteur du jour remis à 0.");
+};
+
+/* ---------- boot ---------- */
+renderControls();
+if (LIVE) {
+  api("voices").then((v) => { VOICES = v; }).catch(() => {});
+  loadCast();
+  loadOutputs();
+  poll();
+} else {
+  $("#kStatus").innerHTML = `<i class="dot down"></i>Hors ligne`;
+}
+</script>
+</body>
+</html>
