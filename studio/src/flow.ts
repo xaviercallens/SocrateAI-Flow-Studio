@@ -593,15 +593,23 @@ export const QUOTE_LINK = /^\d[\d,]*\s+credits?$/;
 const ASSET_PREFIX = "asset:";
 
 // Waits for THIS upload by its own name until Flow has finished processing it (its picture carries a media id), so
-// a half-processed upload can never be taken for the next generation's result.
+// a half-processed upload can never be taken for the next generation's result. Fails fast if Flow attaches a
+// flow-error-tile (for example, a platform upload policy refusal) instead of waiting out the full timeout.
 async function waitForUpload(page: Page, name: string, timeoutMs: number): Promise<void> {
-  const tile = page.locator(`flow-grid-tile-container[aria-label="${name.replace(/"/g, '\\"')}"]:has([data-media-id])`);
-  await tile
-    .first()
-    .waitFor({ state: "attached", timeout: timeoutMs })
-    .catch(() => {
-      throw new Error(`Flow did not finish processing the upload "${name}" within ${Math.round(timeoutMs / 1000)}s.`);
-    });
+  const escaped = name.replace(/"/g, '\\"');
+  const okTile = page.locator(`flow-grid-tile-container[aria-label="${escaped}"]:has([data-media-id])`).first();
+  const errTile = page.locator(`flow-grid-tile-container[aria-label="${escaped}"]:has(flow-error-tile)`).first();
+  const outcome = await Promise.race([
+    okTile.waitFor({ state: "attached", timeout: timeoutMs }).then(() => "ok" as const, () => "timeout" as const),
+    errTile.waitFor({ state: "attached", timeout: timeoutMs }).then(() => "error" as const, () => "timeout" as const),
+  ]);
+  if (outcome === "error") {
+    const reason = (await errTile.innerText().catch(() => "")).replace(/\s+/g, " ").trim();
+    throw new Error(`Flow rejected the upload "${name}": ${reason || "upload failed"}`);
+  }
+  if (outcome !== "ok") {
+    throw new Error(`Flow did not finish processing the upload "${name}" within ${Math.round(timeoutMs / 1000)}s.`);
+  }
   await pause(page, 1000);
 }
 
