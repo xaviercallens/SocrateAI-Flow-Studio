@@ -4,7 +4,7 @@
   "version": "1.1.0",
   "tagline": "Live-action 35mm high fantasy grounded in physical optical flaws, frustrated 24-node crystal lattices, musical harmonics, and 1980s family-adventure cinema.",
   "visual_dna": {
-    "core_style": "Live-action 35mm cinema footage with subtle organic film grain, real lens depth of field, weathered stone, woven wool, micro-scratches on aged bronze, and directional side light",
+    "core_style": "Live-action cinema footage with natural organic camera texture, real lens depth of field, weathered stone, woven wool, micro-scratches on aged bronze, and directional side light",
     "skin_realism_cue": "visible pores, fine facial hair, uneven skin texture, natural asymmetry, directional side light",
     "creature_realism_cue": "individual feather barbs, wind-ruffled fur strands, matte wet nose, natural dust on claws, organic subsurface light",
     "banned_buzzwords": [
@@ -87,7 +87,8 @@
   },
   "prompt_guards": {
     "ingredients_suffix": "no distortion, no morphing, keep identity",
-    "audio_suffix": "no dialogue"
+    "audio_suffix": "no dialogue",
+    "unbroken_shot_suffix": "Single continuous unbroken shot from start to finish with zero cuts and zero dissolves"
   },
   "flow_model_tiers": {
     "draft": "Veo 3.1 - Lite (5 cr / 8s @ 24fps) or Omni 1.2 Flash 360p",

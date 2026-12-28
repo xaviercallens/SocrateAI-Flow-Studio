@@ -183,6 +183,8 @@ def test_fantasyrealistescience_prompt_builder_and_retouch() -> None:
     assert "no distortion, no morphing, keep identity" in ing["prompt"].lower()
     assert "no dialogue" in ing["prompt"].lower()
     assert "sfx:" in ing["prompt"].lower() and "ambient noise:" in ing["prompt"].lower()
+    assert "single continuous unbroken shot" in ing["prompt"].lower()
+    assert "film grain" not in ing["prompt"].lower()
     assert ing["recommended_duration_s"] == 8 and ing["recommended_fps"] == 24
 
     # I2V prompt omits static lighting when moving_light is absent, keeps SFX/Ambient
@@ -277,7 +279,7 @@ def test_flow_neon_linter_passes_valid_and_catches_violations(tmp_path: Path) ->
             "resolution": "1080p",
             "ingredients": ["single.jpg"],
             "negative_prompt": "no walls, don't show frames",
-            "prompt": "Photorealistic 8K panning and zooming dolly in as he is walking sadly then cuts to rooftop at 7s.",
+            "prompt": "Photorealistic 8K panning and zooming dolly in with film grain as a white veil sweeps while he is walking sadly then cuts to rooftop at 7s.",
         }
     ]
     bad_p = tmp_path / "bad.json"
@@ -298,6 +300,8 @@ def test_flow_neon_linter_passes_valid_and_catches_violations(tmp_path: Path) ->
     assert "negation word" in errs.lower()
     assert "abstract emotion" in warns.lower()
     assert "sfx:" in warns.lower()
+    assert "film borders" in warns.lower()
+    assert "white fabric sheet" in warns.lower()
 
 
 def test_privacy_hygiene_zero_leaks() -> None:

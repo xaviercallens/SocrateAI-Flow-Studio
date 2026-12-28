@@ -104,5 +104,10 @@ Share `<project_slug>_DRAFT_480p.mp4`, `timeline_audit.json`, and `draft_overvie
 ## Guardrails
 
 - **No `drawtext`**: Always use `libass` `.ass` files with explicit `PlayResX`/`PlayResY` and BGR `&HAABBGGRR` colors (`LL-22`).
+- **Exact `24 fps` `xfade` & Living-Clip Retiming (`LL-36`)**:
+  - Always pass `-r 24` when rendering retimed living segments (FFmpeg `setpts` + `trim` otherwise defaults to `25/1 fps`, shortening clips by 4 % and truncating `xfade`).
+  - Normalize every `xfade` input with `setpts=N/(24*TB),fps=24,format=yuv420p` (`fps=24` **after** `setpts` so both framerate `24/1` and timebase `1/24` match identically).
+  - For smooth cinematic slow-motion (`1.25×–2.10×`) with zero freeze-frames, use `minterpolate=fps=24:mi_mode=blend`.
+  - Keep `SKIP_VIDSTAB` on sweeping-wing aerial shots and `F0→F_end` morphs, and use output-side `trim=start=...:end=...,setpts=PTS-STARTPTS` ONLY (never `-ss` before `-i`).
 - **Disk hygiene**: Keep all projects, `dry_run_480p/`, and `segments_1080p/` on `<OUTPUT_DIR>/`.
 - **Credit safety**: Never run Phase 2 paid video clips before Phase 1 `draft` passes timeline audit & user review (unless user explicitly opts into `auto` mode).

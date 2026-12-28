@@ -38,6 +38,8 @@ ABSTRACT_EMOTION_RE = re.compile(
     re.I,
 )
 NEGATION_IN_NEG_RE = re.compile(r"\b(no|not|don'?t|do\s+not|without|never|sans|pas\s+de|ne\s+pas)\b", re.I)
+FILM_BORDER_TRIGGER_RE = re.compile(r"\b(film\s+grain|35mm\s+film|film\s+stock)\b", re.I)
+VEIL_CLOTH_TRIGGER_RE = re.compile(r"\b(white\s+veil|matte[- ]white\s+veil|voile\s+blanc)\b", re.I)
 STATIC_LIGHT_RE = re.compile(r"\b(daylight|sunlight|2700k|6500k|overcast|tungsten|reflets?\s+n[eé]on|neon\s+glow|warm\s+lamp)\b", re.I)
 MOVING_LIGHT_RE = re.compile(r"\b(flicker|clignot|flashing|lightning|[eé]clair|passing\s+through|travers[ea]\s+un\s+faisceau|strobe|sweeping\s+beam)\b", re.I)
 
@@ -126,11 +128,21 @@ def lint_shots(shots: list[dict[str, Any]]) -> dict[str, Any]:
                 f"{sid}: banned buzzword(s) {bz} detected; replace with concrete physical details (visible pores, uneven skin texture, side light)"
             )
 
-        # 3. Observable physical gesture check
+        # 3. Observable physical gesture check & LL-36 empirical Veo 3.1 triggers
         emo = [m.group(0) for m in ABSTRACT_EMOTION_RE.finditer(prompt)]
         if emo:
             warnings.append(
                 f"{sid}: abstract emotion phrasing {emo}; prefer observable physical gestures (e.g. 'shuffling with hunched shoulders')"
+            )
+        fb = [m.group(0) for m in FILM_BORDER_TRIGGER_RE.finditer(prompt)]
+        if fb:
+            warnings.append(
+                f"{sid}: {fb} can trigger ragged film borders or mid-clip dissolves in Veo 3.1 (LL-36); use 'natural organic camera texture' instead"
+            )
+        vc = [m.group(0) for m in VEIL_CLOTH_TRIGGER_RE.finditer(prompt)]
+        if vc:
+            warnings.append(
+                f"{sid}: {vc} can render a literal white fabric sheet in Veo 3.1 (LL-36); use 'smooth matte-white mist' or 'fog' instead"
             )
 
         # 4. Single simple camera move check (allow intentional dolly-zoom only when named 'dolly zoom')
