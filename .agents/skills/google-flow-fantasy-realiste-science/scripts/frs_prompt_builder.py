@@ -111,6 +111,8 @@ def build_prompt(
         amb_line = (ambient or scale_cfg["default_ambient"]).strip().rstrip(".")
         sentences.append(f"SFX: {sfx_line}")
         sentences.append(f"Ambient noise: {amb_line}")
+        if guards.get("unbroken_shot_suffix"):
+            sentences.append(guards["unbroken_shot_suffix"])
 
     prompt = ". ".join(s.rstrip(".") for s in sentences if s.strip()) + "."
     assert_no_buzzwords(prompt)

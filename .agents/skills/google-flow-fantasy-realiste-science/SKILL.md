@@ -23,7 +23,8 @@ Le style **`fantasyrealistescience`** marie la **haute fantasy en prises de vues
 - **Bannir les mots-clés génériques** : ne jamais écrire `photorealistic`, `hyper-realistic`, `ultra-realistic`, `8K`, `4K` ou `masterpiece` (ils lissent la peau et donnent un rendu plastique/CGI).
 - **Décrire des défauts physiques concrets** :
   - **Visages (gros plan / plan moyen fixe)** : `visible pores, fine facial hair, uneven skin texture, natural asymmetry, directional side light`.
-  - **Créatures & matières** : `individual feather barbs, wind-ruffled fur strands, weathered stone, woven wool, micro-scratches on aged bronze, organic film grain`.
+- **Créatures & matières** : `individual feather barbs, wind-ruffled fur strands, weathered stone, woven wool, micro-scratches on aged bronze, natural organic camera texture` *(évitez `film grain` qui peut déclencher des bordures irrégulières en fin de plan, `LL-36`)*.
+- **Plan continu sans coupure (`LL-36`)** : toujours conclure les prompts vidéo par `Single continuous unbroken shot from start to finish with zero cuts and zero dissolves` pour bloquer les fondus internes Veo 3.1 vers `t = 5 s`.
 - **Gestes physiques observables** : remplacer les émotions abstraites (`walking sadly`, `looking angrily`) par un geste visible (`shuffling with hunched shoulders`, `jaw tight, fingers gripping the staff`).
 - **Structure officielle en 5 blocs Veo 3.1** :
   1. **Cinematography** : un seul mouvement simple (`static eye-level`, `slow dolly in`, `orbit`, `handheld follow`) + focale (`24mm`, `35mm`, `50mm`, `85mm`).
@@ -41,7 +42,7 @@ Le style **`fantasyrealistescience`** marie la **haute fantasy en prises de vues
 
 1. **Échelle 1 — Monde Réel** : `50mm` / `35mm`, pluie gris-ardoise froide (`6500K`) à la fenêtre contre lampe ambrée (`2700K`) au grenier, **crayon rustique en bois brut** posé à côté du carnet ou tenu en main (jamais derrière l'oreille).
 2. **Échelle 2 — Royaume Scientifique Fantastique** : `24mm` aérien / `50–85mm` visages, granit blanc, sel gemme bleu cobalt, **cristal à 24 facettes avec grain de sable doré central** (« parfait frustré »), créatures zoologiquement cohérentes.
-3. **Le Grand Lissage (effacement calme, zéro destruction)** : voile blanc mat immaculé sans ombre balayant de droite à gauche pour aplatir courbes, flammes et reliefs dans un néant blanc calme — **aucun gravat ni explosion**.
+3. **Le Grand Lissage (effacement calme, zéro destruction)** : brume blanche mate immaculée sans ombre (`smooth matte-white mist/fog`, jamais `white veil` qui déclenche un drap de tissu) balayant de droite à gauche pour aplatir courbes, flammes et reliefs dans un néant blanc calme — **aucun gravat ni explosion**.
 
 ---
 

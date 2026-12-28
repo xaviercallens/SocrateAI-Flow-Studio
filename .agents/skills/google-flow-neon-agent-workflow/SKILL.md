@@ -60,6 +60,9 @@ Réussir un film **vraiment réaliste** dans **Google Flow** (`Veo 3.1` et `Omni
      ```text
      Low tracking shot, slow push-in. Détective au visage marqué (visible pores, uneven skin texture, natural asymmetry) en imperméable sombre qui s'arrête net, épaules légèrement rentrées sous la pluie dans une ruelle mouillée la nuit. Reflets néon cyan à gauche et magenta à droite sur le bitume, no dialogue. SFX: semelles mouillées s'immobilisant sur le gravier, gouttes sur le tissu imperméable. Ambient noise: pluie nocturne régulière, léger bourdonnement électrique de néon.
      ```
+6. **Garde-fous empiriques `LL-36` (plan continu & conformité upload)** :
+   - **Plan continu sans coupure interne** : terminez chaque prompt vidéo par `Single continuous unbroken shot from start to finish with zero cuts and zero dissolves. Natural organic camera texture` (évitez `film grain` / `35mm film` qui déclenchent parfois des bordures noires irrégulières, et préférez `mist` / `fog` à `white veil` pour éviter un effet de drap blanc littéral).
+   - **Politique d'upload mineurs (passe double 100 % conforme)** : Google Flow refuse l'upload d'images contenant des visages rapprochés de mineurs (`0 cr` débité). Utilisez **`Frames-to-Video`** (`F0` / `F0+F_end`) sur les paysages, créatures, accessoires, plans larges et morphings, puis **`Ingredients-to-Video`** avec uniquement des actifs sans mineur (`BG_*`, `PROP_*`, `CHAR_*` adultes) + ADN visuel verrouillé pour les plans rapprochés avec de jeunes personnages.
 
 ---
 
